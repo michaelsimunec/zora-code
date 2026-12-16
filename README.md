@@ -47,24 +47,29 @@ In the desktop window, claude.ai and Claude Design open as panes over the same s
 ## How it fits together
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 300
+---
 flowchart TB
-    subgraph WIN["Desktop window (Electron)"]
-        UI["The app page<br/>Preact + xterm.js"]
+    subgraph WIN["Desktop window · Electron"]
+        UI["App page: Preact + xterm.js"]
         PANES["claude.ai and Claude Design panes"]
     end
-    SVC["Local service<br/>Node, HTTP + WebSocket on 127.0.0.1"]
-    IF{{"Backend interface<br/>src/backend.ts"}}
-    MOCK["MockBackend<br/>made-up data in memory"]
-    HTTP["HttpBackend<br/>your assistant over HTTP"]
-    PTY["node-pty"]
-    CLI["Claude Code CLI"]
+    SVC{{"Local service: Node, HTTP + WebSocket on 127.0.0.1"}}
+    UI <==>|"HTTP + WebSocket, token"| SVC
+    SVC <==> PTY["node-pty"]
+    PTY <==> CLI(["Claude Code CLI"])
+    SVC <--> IF["Backend interface: src/backend.ts"]
+    IF --> MOCK["MockBackend: made-up data in memory"]
+    IF --> HTTP["HttpBackend: your assistant over HTTP"]
 
-    UI <-->|"HTTP + WebSocket, token"| SVC
-    SVC <--> IF
-    IF --> MOCK
-    IF --> HTTP
-    SVC <--> PTY
-    PTY <--> CLI
+    style WIN fill:transparent,stroke:#8b949e,stroke-dasharray:4 3
+    classDef key stroke:#0969da,stroke-width:3px
+    classDef out fill:#1a7f37,stroke:#1a7f37,color:#ffffff
+    class SVC key
+    class CLI out
 ```
 
 The desktop window is a thin shell: one view loads the local service's page, and the panes are separate browser views it places where the page asks. The same page also works in a normal browser tab, without the panes.
