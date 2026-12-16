@@ -11,7 +11,10 @@ A desktop app (Electron) for running Claude Code across project folders. Each fo
 
 This is the public version of the app I use every day with my own private assistant, Zora. The assistant itself is not in this repo. What is here is the app, the interface it talks through, and a mock backend that shows how the two fit together.
 
-![Home](docs/images/home.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.jpg">
+  <img alt="Home" src="docs/images/home.jpg">
+</picture>
 
 **[What it does](#what-it-does)** · **[How it fits together](#how-it-fits-together)** · **[Project folders](#how-a-project-folder-is-laid-out)** · **[Quick start](#quick-start)** · **[Configuration](#configuration)** · **[Your own backend](#plugging-in-your-own-backend)** · **[Tests](#tests)**
 
@@ -23,11 +26,17 @@ The sidebar lists the assistant's projects and the folders you have added, each 
 
 From there, the home screen suggests which sessions are worth starting now, each with the folder it runs in and a prompt to start it with. When a session ends, a short handoff note is written to the folder's `HANDOFF.md` and sent to the assistant, so the next session (or the next day) picks up where this one stopped.
 
-![Questions](docs/images/questions.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/questions-dark.jpg">
+  <img alt="Questions" src="docs/images/questions.jpg">
+</picture>
 
 The Questions page gathers everything that waits on an answer: decisions a project is stuck on, tasks the assistant proposes, facts it wants confirmed. Each one can be answered in place.
 
-![A Claude Code session](docs/images/session.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/session-dark.jpg">
+  <img alt="A Claude Code session" src="docs/images/session.jpg">
+</picture>
 
 Each tab is a real Claude Code process on your machine, run through a pseudo terminal, so everything Claude Code does in a normal terminal works the same here. Closing a tab does not end the session right away. It keeps running for a while (30 minutes by default) and can be picked up again from the sidebar. Beside it, the timeline shows each turn of the session (the prompt, the tools it used, the files it changed and the commits it made), read from Claude Code's own transcript.
 
