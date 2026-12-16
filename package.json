@@ -6,10 +6,11 @@
   "type": "module",
   "main": "./dist/index.js",
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/build-ui.mjs",
-    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p ui/tsconfig.json",
+    "build": "tsc -p tsconfig.json && tsc -p desktop/tsconfig.json && node scripts/build-ui.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p ui/tsconfig.json && tsc -p desktop/tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "app": "pnpm build && electron desktop/dist/main.js"
   },
   "devDependencies": {
     "@fontsource-variable/inter": "5.3.0",
@@ -21,6 +22,7 @@
     "@xterm/addon-web-links": "0.12.0",
     "@xterm/addon-webgl": "0.19.0",
     "@xterm/xterm": "6.0.0",
+    "electron": "44.4.3",
     "esbuild": "0.28.2",
     "preact": "10.29.8",
     "typescript": "6.0.3",
