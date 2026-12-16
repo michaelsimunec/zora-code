@@ -1,10 +1,9 @@
 # Zora Code
 
-[![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![tests](https://github.com/michaelsimunec/zora-code/actions/workflows/tests.yml/badge.svg)](https://github.com/michaelsimunec/zora-code/actions/workflows/tests.yml) [![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Electron 44](https://img.shields.io/badge/Electron-44-47848f?logo=electron&logoColor=white)](https://www.electronjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-CLI-d97757)](https://docs.claude.com/en/docs/claude-code)
-[![Tests: 223](https://img.shields.io/badge/tests-223%20passing-2ea44f)](#tests)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 A desktop app (Electron) for running Claude Code across project folders. Each folder's sessions run in tabs, with claude.ai and Claude Design open in panes beside them, and a home screen, a questions page and a tasks panel that come from a personal assistant. The assistant sits behind one small interface, and a mock version with made-up data is included, so the whole app runs with nothing else installed.
