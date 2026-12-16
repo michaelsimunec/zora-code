@@ -1,0 +1,659 @@
+{
+ "source": "https://code.claude.com/docs/en/commands (read 2026-09-11, Claude Code 2.1.268)",
+ "commands": [
+  {
+   "name": "/add-dir",
+   "args": "<path>",
+   "summary": "Add a working directory for file access during the current session.",
+   "kind": "command"
+  },
+  {
+   "name": "/advisor",
+   "args": "[model|off]",
+   "summary": "Enable or disable the advisor tool, which consults a second model for guidance at key moments during a task.",
+   "kind": "command"
+  },
+  {
+   "name": "/agents",
+   "args": "",
+   "summary": "As of v2.1.198, running /agents prints a reminder to ask Claude to create or manage subagents, or to edit .claude/agents/ or…",
+   "kind": "command"
+  },
+  {
+   "name": "/artifacts",
+   "args": "",
+   "summary": "List the artifacts you own or that are shared with you, then attach one to the session, open it in your browser, or copy its link.",
+   "kind": "command"
+  },
+  {
+   "name": "/auto-mode-setup",
+   "args": "",
+   "summary": "Draft autoMode.environment entries from your project and recent sessions, then review the draft and save it to your user settings.",
+   "kind": "command"
+  },
+  {
+   "name": "/autocompact",
+   "args": "[auto|<tokens>]",
+   "summary": "Set the auto-compact window: how full the context window gets before Claude Code compacts automatically.",
+   "kind": "command"
+  },
+  {
+   "name": "/autofix-pr",
+   "args": "[prompt]",
+   "summary": "Spawn a Claude Code on the web session that watches the current branch's PR and pushes fixes when CI fails or reviewers leave comments.",
+   "kind": "command"
+  },
+  {
+   "name": "/background",
+   "args": "[prompt]",
+   "summary": "Detach the current session to run as a background agent and free this terminal.",
+   "kind": "command"
+  },
+  {
+   "name": "/batch",
+   "args": "<instruction>",
+   "summary": "Orchestrate large-scale changes across a codebase in parallel.",
+   "kind": "skill"
+  },
+  {
+   "name": "/branch",
+   "args": "[name]",
+   "summary": "Create a branch of the current conversation at this point, so you can try a different direction without losing the conversation as it…",
+   "kind": "command"
+  },
+  {
+   "name": "/btw",
+   "args": "[question]",
+   "summary": "Ask a side question about the current session without adding to the conversation.",
+   "kind": "command"
+  },
+  {
+   "name": "/bug",
+   "args": "[report]",
+   "summary": "Report a bug or share your conversation.",
+   "kind": "command"
+  },
+  {
+   "name": "/cd",
+   "args": "<path>",
+   "summary": "Move this session to a new working directory, keeping the conversation.",
+   "kind": "command"
+  },
+  {
+   "name": "/chrome",
+   "args": "",
+   "summary": "Configure Claude in Chrome settings",
+   "kind": "command"
+  },
+  {
+   "name": "/claude-api",
+   "args": "[migrate|upgrade|managed-agents-onboard|prompt-audit|cost-optimize|build-eval|hillclimb]",
+   "summary": "Load Claude API and Managed Agents reference material for your project's language.",
+   "kind": "skill"
+  },
+  {
+   "name": "/clear",
+   "args": "[name]",
+   "summary": "Start a new conversation with empty context.",
+   "kind": "command"
+  },
+  {
+   "name": "/code-review",
+   "args": "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [pr#|branch|path]",
+   "summary": "Review the current diff, or a PR number, branch, or path you pass, for correctness bugs and cleanup opportunities.",
+   "kind": "skill"
+  },
+  {
+   "name": "/color",
+   "args": "[color|default]",
+   "summary": "Set the prompt bar color for the current session.",
+   "kind": "command"
+  },
+  {
+   "name": "/compact",
+   "args": "[instructions]",
+   "summary": "Free up context by summarizing the conversation so far.",
+   "kind": "command"
+  },
+  {
+   "name": "/config",
+   "args": "[key=value ...]",
+   "summary": "Open the Settings interface to adjust theme, model, output style, and other preferences.",
+   "kind": "command"
+  },
+  {
+   "name": "/context",
+   "args": "[all]",
+   "summary": "Visualize current context usage as a colored grid.",
+   "kind": "command"
+  },
+  {
+   "name": "/copy",
+   "args": "[N]",
+   "summary": "Copy the last assistant response to clipboard.",
+   "kind": "command"
+  },
+  {
+   "name": "/cost",
+   "args": "",
+   "summary": "Alias for /usage",
+   "kind": "command"
+  },
+  {
+   "name": "/dataviz",
+   "args": "[request]",
+   "summary": "Design guidance for charts, graphs, and dashboards.",
+   "kind": "skill"
+  },
+  {
+   "name": "/debug",
+   "args": "[description]",
+   "summary": "Enable debug logging for the current session and troubleshoot issues by reading the session debug log.",
+   "kind": "skill"
+  },
+  {
+   "name": "/deep-research",
+   "args": "<question>",
+   "summary": "Fan out web searches on a question, fetch and cross-check sources, and synthesize a cited report",
+   "kind": "workflow"
+  },
+  {
+   "name": "/design",
+   "args": "[brief]",
+   "summary": "Draft UI mockups, screen flows, landing pages, or posters as artboards on one canvas, published as an artifact that runs a research…",
+   "kind": "skill"
+  },
+  {
+   "name": "/design-login",
+   "args": "",
+   "summary": "Authorize design-system access for /design-sync with your claude.ai account",
+   "kind": "command"
+  },
+  {
+   "name": "/design-sync",
+   "args": "[hint]",
+   "summary": "Convert your repo's React design system and upload it to Claude Design, so designs it produces use your real components.",
+   "kind": "skill"
+  },
+  {
+   "name": "/desktop",
+   "args": "",
+   "summary": "Continue the current session in the Claude Code Desktop app.",
+   "kind": "command"
+  },
+  {
+   "name": "/diff",
+   "args": "",
+   "summary": "Review the changes in your working tree, including the edits Claude has made so far.",
+   "kind": "command"
+  },
+  {
+   "name": "/doctor",
+   "args": "",
+   "summary": "Run a setup checkup that diagnoses issues and can fix them.",
+   "kind": "skill"
+  },
+  {
+   "name": "/effort",
+   "args": "[level|auto|status]",
+   "summary": "Set the effort level: low to xhigh, max, ultracode, or auto; status prints it.",
+   "kind": "command"
+  },
+  {
+   "name": "/exit",
+   "args": "",
+   "summary": "Exit the CLI.",
+   "kind": "command"
+  },
+  {
+   "name": "/export",
+   "args": "[filename]",
+   "summary": "Export the current conversation as plain text.",
+   "kind": "command"
+  },
+  {
+   "name": "/fast",
+   "args": "[on|off]",
+   "summary": "Toggle fast mode on or off.",
+   "kind": "command"
+  },
+  {
+   "name": "/feedback",
+   "args": "[report]",
+   "summary": "Send product feedback about Claude Code.",
+   "kind": "command"
+  },
+  {
+   "name": "/fewer-permission-prompts",
+   "args": "",
+   "summary": "Scan your transcripts for common read-only Bash and MCP tool calls, then add a prioritized allowlist to project .claude/settings.json to…",
+   "kind": "skill"
+  },
+  {
+   "name": "/focus",
+   "args": "",
+   "summary": "Toggle the focus view, which shows only your last prompt, a one-line tool-call summary with edit diffstats, and the final response.",
+   "kind": "command"
+  },
+  {
+   "name": "/fork",
+   "args": "[prompt]",
+   "summary": "Copy the current conversation into a new background session and keep working here.",
+   "kind": "command"
+  },
+  {
+   "name": "/goal",
+   "args": "[condition|clear]",
+   "summary": "Set a goal: Claude keeps working across turns until the condition is met or the goal clears for another reason.",
+   "kind": "command"
+  },
+  {
+   "name": "/help",
+   "args": "",
+   "summary": "Show help and available commands",
+   "kind": "command"
+  },
+  {
+   "name": "/hooks",
+   "args": "",
+   "summary": "View hook configurations for tool events",
+   "kind": "command"
+  },
+  {
+   "name": "/ide",
+   "args": "",
+   "summary": "Manage IDE integrations and show status",
+   "kind": "command"
+  },
+  {
+   "name": "/import",
+   "args": "[codex|gemini|cursor] [--dry-run] [--yes]",
+   "summary": "Bring configuration from OpenAI Codex, Google Gemini CLI, or Cursor on your machine into Claude Code, including instruction files, MCP…",
+   "kind": "command"
+  },
+  {
+   "name": "/init",
+   "args": "",
+   "summary": "Initialize project with a CLAUDE.md guide.",
+   "kind": "command"
+  },
+  {
+   "name": "/insights",
+   "args": "",
+   "summary": "Generate an HTML report analyzing your recent sessions on this machine: which projects you work in, how you use Claude Code, where…",
+   "kind": "command"
+  },
+  {
+   "name": "/install-github-app",
+   "args": "",
+   "summary": "Install the Claude GitHub App for a repository, with an optional step to set up GitHub Actions workflows and secrets.",
+   "kind": "command"
+  },
+  {
+   "name": "/install-slack-app",
+   "args": "",
+   "summary": "Install the Claude Slack app.",
+   "kind": "command"
+  },
+  {
+   "name": "/keybindings",
+   "args": "",
+   "summary": "Open your keyboard shortcuts file",
+   "kind": "command"
+  },
+  {
+   "name": "/list-agents",
+   "args": "",
+   "summary": "List the subagents, agent team teammates, and other Claude Code sessions Claude can message, with the name to use for each.",
+   "kind": "command"
+  },
+  {
+   "name": "/login",
+   "args": "",
+   "summary": "Sign in to your Anthropic account",
+   "kind": "command"
+  },
+  {
+   "name": "/logout",
+   "args": "",
+   "summary": "Sign out from your Anthropic account",
+   "kind": "command"
+  },
+  {
+   "name": "/loop",
+   "args": "[interval] [prompt]",
+   "summary": "Run a prompt repeatedly while the session stays open.",
+   "kind": "skill"
+  },
+  {
+   "name": "/mcp",
+   "args": "[reconnect <server>|enable|disable [<server>|all]]",
+   "summary": "Manage MCP server connections and OAuth authentication.",
+   "kind": "command"
+  },
+  {
+   "name": "/memory",
+   "args": "",
+   "summary": "Edit CLAUDE.md files, enable or disable auto memory, and view auto memory entries",
+   "kind": "command"
+  },
+  {
+   "name": "/mobile",
+   "args": "",
+   "summary": "Show QR code to download the Claude mobile app.",
+   "kind": "command"
+  },
+  {
+   "name": "/model",
+   "args": "[model]",
+   "summary": "Switch the AI model and save it as your default for new sessions.",
+   "kind": "command"
+  },
+  {
+   "name": "/passes",
+   "args": "",
+   "summary": "Share a free week of Claude Code with friends.",
+   "kind": "command"
+  },
+  {
+   "name": "/permissions",
+   "args": "",
+   "summary": "Manage allow, ask, and deny rules for tool permissions.",
+   "kind": "command"
+  },
+  {
+   "name": "/plan",
+   "args": "[description]",
+   "summary": "Enter plan mode directly from the prompt.",
+   "kind": "command"
+  },
+  {
+   "name": "/plugin",
+   "args": "[subcommand]",
+   "summary": "Manage Claude Code plugins.",
+   "kind": "command"
+  },
+  {
+   "name": "/powerup",
+   "args": "",
+   "summary": "Discover Claude Code features through quick interactive lessons with animated demos",
+   "kind": "command"
+  },
+  {
+   "name": "/pr-comments",
+   "args": "[PR]",
+   "summary": "Removed in v2.1.91.",
+   "kind": "command"
+  },
+  {
+   "name": "/privacy-settings",
+   "args": "",
+   "summary": "View and update your privacy settings.",
+   "kind": "command"
+  },
+  {
+   "name": "/radio",
+   "args": "",
+   "summary": "Open Claude FM lo-fi radio in your browser.",
+   "kind": "command"
+  },
+  {
+   "name": "/rate-limit-options",
+   "args": "",
+   "summary": "Show ways to keep working when a claude.ai usage limit blocks a request: wait and continue automatically when the limit resets, add…",
+   "kind": "command"
+  },
+  {
+   "name": "/recap",
+   "args": "",
+   "summary": "Generate a one-line summary of the current session on demand.",
+   "kind": "command"
+  },
+  {
+   "name": "/release-notes",
+   "args": "",
+   "summary": "View the changelog in an interactive version picker.",
+   "kind": "command"
+  },
+  {
+   "name": "/reload-plugins",
+   "args": "[--force]",
+   "summary": "Reload all active plugins to apply pending changes without restarting.",
+   "kind": "command"
+  },
+  {
+   "name": "/reload-skills",
+   "args": "",
+   "summary": "Re-scan skill and command directories so skills added or changed on disk during the session become available without restarting.",
+   "kind": "command"
+  },
+  {
+   "name": "/remote-control",
+   "args": "",
+   "summary": "Make this session available for Remote Control from claude.ai.",
+   "kind": "command"
+  },
+  {
+   "name": "/remote-env",
+   "args": "",
+   "summary": "Choose the default environment for cloud agents",
+   "kind": "command"
+  },
+  {
+   "name": "/rename",
+   "args": "[name]",
+   "summary": "Rename the current session and show the name on the prompt bar.",
+   "kind": "command"
+  },
+  {
+   "name": "/resume",
+   "args": "[session]",
+   "summary": "Resume a conversation by ID or name, or open the session picker.",
+   "kind": "command"
+  },
+  {
+   "name": "/review",
+   "args": "[low|medium|high|xhigh|max|ultra] [--fix] [--comment] [pr#|branch|path]",
+   "summary": "Alias of /code-review: reviews the current diff, or a PR number, branch, or path you pass, such as /review 1234, and takes the same…",
+   "kind": "command"
+  },
+  {
+   "name": "/rewind",
+   "args": "",
+   "summary": "Rewind the conversation and/or code to a previous point, or summarize from a selected message.",
+   "kind": "command"
+  },
+  {
+   "name": "/run",
+   "args": "",
+   "summary": "Launch and drive your project's app to see a change working, not only passing tests.",
+   "kind": "skill"
+  },
+  {
+   "name": "/run-skill-generator",
+   "args": "",
+   "summary": "Teach /run and /verify how to build, launch, and drive your project's app from a clean environment by writing a per-project skill",
+   "kind": "skill"
+  },
+  {
+   "name": "/sandbox",
+   "args": "",
+   "summary": "Toggle sandbox mode.",
+   "kind": "command"
+  },
+  {
+   "name": "/schedule",
+   "args": "[description]",
+   "summary": "Create, update, list, or run routines, which execute in the cloud.",
+   "kind": "command"
+  },
+  {
+   "name": "/scroll-speed",
+   "args": "",
+   "summary": "Adjust mouse wheel scroll speed interactively, with a ruler you can scroll while the dialog is open to preview the change.",
+   "kind": "command"
+  },
+  {
+   "name": "/security-review",
+   "args": "",
+   "summary": "Analyze the changes on your current branch for security vulnerabilities.",
+   "kind": "command"
+  },
+  {
+   "name": "/simplify",
+   "args": "[target]",
+   "summary": "Review the changed code for cleanup opportunities and apply the fixes.",
+   "kind": "skill"
+  },
+  {
+   "name": "/skill-doctor",
+   "args": "",
+   "summary": "Show what each of your skills costs in context and how often it gets used, so you can find skills to turn off.",
+   "kind": "command"
+  },
+  {
+   "name": "/skills",
+   "args": "",
+   "summary": "List available skills.",
+   "kind": "command"
+  },
+  {
+   "name": "/stats",
+   "args": "",
+   "summary": "Alias for /usage.",
+   "kind": "command"
+  },
+  {
+   "name": "/status",
+   "args": "",
+   "summary": "Open the Settings interface on the Status tab, showing version, model, account, and connectivity.",
+   "kind": "command"
+  },
+  {
+   "name": "/statusline",
+   "args": "",
+   "summary": "Configure Claude Code's status line.",
+   "kind": "command"
+  },
+  {
+   "name": "/stickers",
+   "args": "",
+   "summary": "Order Claude Code stickers",
+   "kind": "command"
+  },
+  {
+   "name": "/stop",
+   "args": "",
+   "summary": "Stop the current background session.",
+   "kind": "command"
+  },
+  {
+   "name": "/subtask",
+   "args": "<task>",
+   "summary": "Spawn a forked subagent: a background subagent that inherits the full conversation and works on the task while you keep working.",
+   "kind": "command"
+  },
+  {
+   "name": "/tasks",
+   "args": "",
+   "summary": "View and manage background work in the current session, including subagents that have finished.",
+   "kind": "command"
+  },
+  {
+   "name": "/team-onboarding",
+   "args": "",
+   "summary": "Generate a team onboarding guide from your Claude Code usage history.",
+   "kind": "command"
+  },
+  {
+   "name": "/teleport",
+   "args": "",
+   "summary": "Pull a Claude Code on the web session into this terminal.",
+   "kind": "command"
+  },
+  {
+   "name": "/terminal-setup",
+   "args": "",
+   "summary": "Install a Shift+Enter keybinding for newlines in VS Code, Cursor, Devin Desktop, Alacritty, or Zed.",
+   "kind": "command"
+  },
+  {
+   "name": "/theme",
+   "args": "",
+   "summary": "Change the color theme.",
+   "kind": "command"
+  },
+  {
+   "name": "/tui",
+   "args": "[default|fullscreen]",
+   "summary": "Set the terminal UI renderer and relaunch into it with your conversation intact.",
+   "kind": "command"
+  },
+  {
+   "name": "/ultraplan",
+   "args": "<prompt>",
+   "summary": "Removed.",
+   "kind": "command"
+  },
+  {
+   "name": "/ultrareview",
+   "args": "[PR or branch]",
+   "summary": "Run a deep, multi-agent code review in a cloud sandbox with ultrareview.",
+   "kind": "command"
+  },
+  {
+   "name": "/upgrade",
+   "args": "",
+   "summary": "Open the upgrade page in your browser to switch to a higher plan tier.",
+   "kind": "command"
+  },
+  {
+   "name": "/usage",
+   "args": "",
+   "summary": "Show session cost, plan usage limits, and activity stats.",
+   "kind": "command"
+  },
+  {
+   "name": "/usage-credits",
+   "args": "",
+   "summary": "Configure usage credits, or request them from your admin, when you hit a limit.",
+   "kind": "command"
+  },
+  {
+   "name": "/verify",
+   "args": "",
+   "summary": "Confirm a code change does what it should by building your project's app, running it, and observing the result, rather than relying on…",
+   "kind": "skill"
+  },
+  {
+   "name": "/vim",
+   "args": "",
+   "summary": "Removed in v2.1.92.",
+   "kind": "command"
+  },
+  {
+   "name": "/voice",
+   "args": "[hold|tap|off]",
+   "summary": "Toggle voice dictation, or enable it in a specific mode.",
+   "kind": "command"
+  },
+  {
+   "name": "/web-setup",
+   "args": "",
+   "summary": "Connect your GitHub account to Claude Code on the web using your local gh CLI credentials",
+   "kind": "command"
+  },
+  {
+   "name": "/workflow-authoring",
+   "args": "",
+   "summary": "Load the reference for writing dynamic workflow scripts: the script API, resume behavior, quality patterns, and worked examples.",
+   "kind": "skill"
+  },
+  {
+   "name": "/workflows",
+   "args": "",
+   "summary": "Open the workflow progress view to watch, pause, resume, or save running and completed workflows",
+   "kind": "command"
+  }
+ ]
+}
