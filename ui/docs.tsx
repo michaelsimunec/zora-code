@@ -5,7 +5,7 @@
 // Read only: nothing here writes, and the service reads only inside docs/ (src/docs.ts).
 import type { ComponentChildren } from "preact";
 import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks";
-import { ApiError, api, type DocFile, type DocsList, type DocsProject } from "./api";
+import { api, type DocFile, type DocsList, type DocsProject } from "./api";
 import { relTime } from "./claude";
 import { Icon } from "./icons";
 import { linkTarget, parseMarkdown, type Block, type Inline } from "./markdown";
@@ -216,9 +216,6 @@ function Markdown({ text, ctx }: { text: string; ctx: Ctx }) {
 }
 
 function why(e: unknown): string {
-  // A page newer than the running service: the docs routes come with the next restart.
-  if (e instanceof ApiError && e.status === 404 && e.message === "not found")
-    return "This build of Zora Code is not running yet. Restart Zora Code from the sidebar card to load Docs.";
   return e instanceof Error ? e.message : String(e);
 }
 

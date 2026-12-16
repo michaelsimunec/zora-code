@@ -395,7 +395,6 @@ export function createLocalServer(d: LocalDeps): Server {
     url: URL,
   ): Promise<void> => {
     const method = req.method ?? "GET";
-    if (path === "/token-check") return json(res, 200, { ok: true });
     if (path === "/state" && method === "GET") return json(res, 200, statePayload());
     if (path === "/settings" && method === "POST") {
       const b = await readJson(req);

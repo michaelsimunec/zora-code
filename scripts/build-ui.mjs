@@ -13,7 +13,6 @@ import { claudeTheme, tokenSets } from "./claude-theme.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "public");
 const require = createRequire(import.meta.url);
-const dev = process.argv.includes("--dev");
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "fonts"), { recursive: true });
@@ -29,12 +28,10 @@ const result = await build({
   target: ["chrome120", "safari17"],
   jsx: "automatic",
   jsxImportSource: "preact",
-  minify: !dev,
+  minify: true,
   sourcemap: true,
   metafile: true,
   external: ["/fonts/*"],
-  // A read-only hook for the acceptance scripts (window.__zc), only in `build:ui` dev builds.
-  define: { __DEV__: dev ? "true" : "false" },
   logLevel: "warning",
   legalComments: "linked",
 });

@@ -214,7 +214,6 @@ export function App() {
   const notifyRef = useRef(notify);
   notifyRef.current = notify;
   const workStart = useRef(new Map<number, number>());
-  if (__DEV__) (window as unknown as { __zc: unknown }).__zc = { views: views.current };
 
   const patch = useCallback(
     (id: number, p: Partial<Tab>) =>

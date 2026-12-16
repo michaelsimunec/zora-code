@@ -1,7 +1,7 @@
 // The composer, docked in the sheet under the terminal. Enter sends what is typed to the
 // session as one message (a bracketed paste, then Enter) and Shift+Enter adds a line; "/" opens a
 // palette of Claude Code's commands and the skills this folder can run; "@" opens a picker over the
-// folder's files; a pasted screenshot is saved to Application Support and its path inserted; a file
+// folder's files; a pasted screenshot is saved to <data dir>/pastes and its path inserted; a file
 // dropped from Finder goes in by its own path (found by Spotlight) or, failing that, as a copy.
 // Up and Down walk this tab's history when the box is empty. Typing straight into the terminal
 // keeps working; the composer is a convenience, never the only way in.

@@ -50,7 +50,7 @@ flowchart TB
     PTY <--> CLI
 ```
 
-The browser never talks to the assistant directly. The local service does, through one interface with twelve methods: read tasks, goals, calendar, projects and questions; complete a task, answer a question, write a note, and a few more. `BACKEND_URL` decides which version is used. With it unset, the mock runs and nothing leaves the machine.
+The browser never talks to the assistant directly. The local service does, through one interface with twelve methods plus two properties: read tasks, goals, calendar, projects and questions; complete a task, answer a question, write a note, and a few more. `BACKEND_URL` decides which version is used. With it unset, the mock runs and nothing leaves the machine.
 
 ## Features
 
@@ -70,7 +70,7 @@ The browser never talks to the assistant directly. The local service does, throu
 
 ## Quick start
 
-You need Node 22.13 or newer, pnpm, and [Claude Code](https://docs.claude.com/en/docs/claude-code) installed and signed in.
+You need macOS, or Linux with zsh, Node 22.13 or newer, pnpm 11, and [Claude Code](https://docs.claude.com/en/docs/claude-code) installed and signed in.
 
 ```bash
 pnpm install
@@ -78,7 +78,7 @@ pnpm build
 pnpm start
 ```
 
-The service prints an address like `http://127.0.0.1:4710/?token=...`. Open it in your browser. The token is swapped for a cookie on the first visit, so later visits only need `http://127.0.0.1:4710`.
+The service prints an address like `http://127.0.0.1:4710/?token=...`. Open it in your browser. The token is swapped for a cookie on the first visit, so later visits only need `http://127.0.0.1:4710`. Use 127.0.0.1 exactly: `localhost` is refused, since the service only accepts its own host name.
 
 On the first run with no backend set, a demo workspace is made in `~/.zora-code/demo/projects`: three made-up projects, each with a README, tasks and a plan. Home, Questions and the panel all run on the mock, and Home's suggestions are written ahead for the demo instead of asking Claude.
 
