@@ -10,16 +10,20 @@ A desktop app (Electron) for running Claude Code across project folders. Each fo
 
 This is the public version of the app I use every day with my own private assistant, Zora. The assistant itself is not in this repo. What is here is the app, the interface it talks through, and a mock backend that shows how the two fit together.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.jpg">
-  <img alt="Home" src="docs/images/home.jpg">
-</picture>
+![One change from task to live in about thirty seconds: pick a recommended task, Claude Code edits and tests, a command waits for approval, then one click ships it](docs/images/demo.gif)
+
+<sub>The loop from the demo on [michaelsimunec.com](https://michaelsimunec.com/apps/zora-code), on invented projects.</sub>
 
 **[What it does](#what-it-does)** · **[How it fits together](#how-it-fits-together)** · **[Project folders](#how-a-project-folder-is-laid-out)** · **[Quick start](#quick-start)** · **[Configuration](#configuration)** · **[Your own backend](#plugging-in-your-own-backend)** · **[Tests](#tests)**
 
 ## What it does
 
 Claude Code runs in a terminal, and a terminal knows nothing about the rest of my day or about the other projects I have going. This app was built to put all of it in one window: real Claude Code sessions in tabs, grouped by the project folder they run in, next to the tasks, decisions and questions my assistant is holding for me.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.jpg">
+  <img alt="Home" src="docs/images/home.jpg">
+</picture>
 
 The sidebar lists the assistant's projects and the folders you have added, each with its colour (from its domain: work, personal projects, learning or admin), and under each one the sessions running in it. An assistant project (a folder under `PROJECTS_DIR` named by its slug) also shows its status and open tasks, and a folder that is a git repository shows its branch. A session can only start inside a folder on the list.
 
