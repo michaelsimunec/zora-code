@@ -1,0 +1,186 @@
+/*
+  Design tokens.
+  Every colour, size, radius, and duration in the app comes from here; ui/tokens.test.ts checks
+  that the stylesheet names only tokens that exist. Neutrals carry a trace of the accent hue so
+  they read as one family.
+
+  Two themes. :root is light. The dark block is applied either by the system preference or by
+  data-theme on <html>, which the theme button in the sidebar writes.
+
+  Dark is not the light theme inverted. It is built on the three findings the research is
+  unanimous about: no pure black, because white text on it haloes on OLED; elevation by
+  lightness rather than by shadow, because a shadow does not read on a dark ground; and
+  accents desaturated, because a saturated hue vibrates against a dark surface. Every pair
+  below is checked against WCAG 2.2: body text at 4.5:1 or better, headings at 7:1, and
+  anything that carries meaning without text (a border, a domain mark) at 3:1.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --ground: #f3f5f8;
+  --surface: #ffffff;
+  --raised: #eef1f5;
+  --hairline: #e8ebef;
+  /* 3.06:1 on white, so an input or a checkbox edge passes SC 1.4.11. Was #b3b9c4 at 1.97. */
+  --line: #848d9f;
+  --text-muted: #646c79;
+  --text: #3a404c;
+  --text-strong: #181c24;
+  --accent: #3470e4;
+  --accent-soft: #e7eefc;
+  /* Accent text on the soft tint (chips, the active row): 5.3:1 on the tint. */
+  --accent-text: #2a5cc0;
+  --on-accent: #ffffff;
+  --up: #1d7a48;
+  --up-soft: #e3f3e9;
+  --down: #c2392b;
+  --down-soft: #fbe8e5;
+  --warn: #99630f;
+  --warn-soft: #fbf1db;
+  /* Domain colour: one hue per life domain, six in all, inside the eight a reader can still tell
+     apart. Every ink is 4.96:1 or better on its own ground, well past the 3:1 WCAG 1.4.11 asks of
+     a mark carrying meaning without text. A domain hue never appears without its name beside it,
+     so the colour is never the only signal, and no domain borrows the accent. */
+  --domain-family: #b0355f;
+  --domain-friends: #8d5e0a;
+  --domain-work: #3f46bd;
+  --domain-personal-projects: #0d6b7a;
+  --domain-health: #2a7040;
+  --domain-admin: #57617a;
+
+  /* Type: Inter is bundled with the page (scripts/build-ui.mjs). */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --t-11: 11px;
+  --t-12: 12px;
+  --t-13: 13px;
+  --t-14: 14px;
+  --t-15: 15px;
+  --t-16: 16px;
+  --t-20: 20px;
+  --t-24: 24px;
+  --lh-tight: 1.2;
+  --lh-ui: 1.45;
+  --lh-prose: 1.55;
+
+  /* Space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+
+  /* Radius */
+  --r-control: 8px;
+  --r-panel: 16px;
+  --r-pill: 999px;
+
+  /* Elevation: none on cards; floating surfaces only */
+  --shadow-float: 0 1px 2px rgb(24 28 36 / 0.06), 0 8px 24px rgb(24 28 36 / 0.1);
+  /* The veil behind a dialog: it dims the page in both themes. A tint of the text colour was
+     used before, which in dark mode is near white and brightened the page instead. */
+  --scrim: rgb(24 28 36 / 0.18);
+
+  /* Motion */
+  --d-hover: 120ms;
+  --d-press: 160ms;
+  --d-pop: 200ms;
+  --d-panel: 240ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Layout */
+  --panel-w: 384px;
+}
+
+/*
+  Dark. Surfaces climb in lightness as they rise (ground, surface, raised, hairline), which is
+  what replaces the shadow that a dark ground swallows. Accents are lightened and desaturated
+  from their light values so they sit on the surface instead of buzzing against it.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --scrim: rgb(0 0 0 / 0.5);
+
+    --ground: #0f1116;
+    --surface: #161920;
+    --raised: #1e222b;
+    --hairline: #272c37;
+    --line: #626c85;
+    --text-muted: #9aa3b3;
+    --text: #c8d0dd;
+    --text-strong: #eef2f8;
+    --accent: #6f9cf5;
+    --accent-soft: #1a2740;
+    --accent-text: #a3c0fb;
+    --on-accent: #0d1017;
+    --up: #5ec27f;
+    --up-soft: #14261c;
+    --down: #f08a7d;
+    --down-soft: #2c1815;
+    --warn: #e0a758;
+    --warn-soft: #2a2011;
+
+    /* Domain colour lightened and desaturated for a dark ground. Each ink is 7.48:1 or better on
+       the dark surface. */
+    --domain-family: #f2a0b8;
+    --domain-friends: #e3ab55;
+    --domain-work: #9ba3f3;
+    --domain-personal-projects: #5fc0d0;
+    --domain-health: #77c48f;
+    --domain-admin: #a6b0c4;
+
+    /* A floating surface gets a hairline ring as well as a shadow, because the shadow alone
+       disappears into the ground. */
+    --shadow-float:
+      0 0 0 1px rgb(255 255 255 / 0.07), 0 2px 4px rgb(0 0 0 / 0.45), 0 12px 32px rgb(0 0 0 / 0.55);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --scrim: rgb(0 0 0 / 0.5);
+
+  --ground: #0f1116;
+  --surface: #161920;
+  --raised: #1e222b;
+  --hairline: #272c37;
+  --line: #626c85;
+  --text-muted: #9aa3b3;
+  --text: #c8d0dd;
+  --text-strong: #eef2f8;
+  --accent: #6f9cf5;
+  --accent-soft: #1a2740;
+  --accent-text: #a3c0fb;
+  --on-accent: #0d1017;
+  --up: #5ec27f;
+  --up-soft: #14261c;
+  --down: #f08a7d;
+  --down-soft: #2c1815;
+  --warn: #e0a758;
+  --warn-soft: #2a2011;
+
+  /* Domain colour lightened and desaturated for a dark ground. Each ink is 7.48:1 or better on
+     the dark surface. */
+  --domain-family: #f2a0b8;
+  --domain-friends: #e3ab55;
+  --domain-work: #9ba3f3;
+  --domain-personal-projects: #5fc0d0;
+  --domain-health: #77c48f;
+  --domain-admin: #a6b0c4;
+
+  --shadow-float:
+    0 0 0 1px rgb(255 255 255 / 0.07), 0 2px 4px rgb(0 0 0 / 0.45), 0 12px 32px rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-hover: 0ms;
+    --d-press: 0ms;
+    --d-pop: 0ms;
+    --d-panel: 0ms;
+  }
+}
