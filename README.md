@@ -131,7 +131,7 @@ pnpm app
 
 `pnpm app` builds everything and opens the desktop window. If the local service is not already running, the window starts it (`node dist/index.js`) and stops it again when you quit.
 
-`pnpm install` runs Electron's own install script, which downloads the Electron binary for your platform. It is allowed in `pnpm-workspace.yaml` (pnpm blocks install scripts unless they are listed there).
+The first `pnpm app` also downloads the Electron binary for your platform, since the `electron` package fetches it the first time it runs rather than at install.
 
 To use it in a browser instead, without the panes:
 

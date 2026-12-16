@@ -4,7 +4,7 @@ allowBuilds:
   esbuild: false
   # The terminal's PTY: prebuilt binaries first, node-gyp otherwise.
   node-pty: true
-  # Electron's install script downloads the Electron binary for this platform; the desktop window needs it.
-  electron: true
+  # Nothing to run at install: the electron package downloads its binary the first time it starts.
+  electron: false
 minimumReleaseAgeExclude:
   - "@types/node@22.20.2"
