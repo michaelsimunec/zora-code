@@ -728,7 +728,6 @@ export function createLocalServer(d: LocalDeps): Server {
           ...(typeof b["choice"] === "string" ? { choice: b["choice"] } : {}),
           ...(Array.isArray(b["picks"]) ? { picks: (b["picks"] as unknown[]).map(String) } : {}),
           ...(typeof b["note"] === "string" ? { note: b["note"] } : {}),
-          ...(typeof b["amount"] === "number" ? { amount: b["amount"] } : {}),
           ...(typeof b["project"] === "string" && /^[a-z0-9][a-z0-9-]{0,80}$/.test(b["project"]) ? { project: b["project"] } : {}),
           ...(typeof b["title"] === "string" ? { title: b["title"].slice(0, 300) } : {}),
         });

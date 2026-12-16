@@ -40,7 +40,7 @@ beforeAll(async () => {
           const project = url.searchParams.get("project_id");
           return send(200, { data: [{ id: 1, title: project ? "Project task" : "Call the dentist", status: "open", due_at: "2026-09-11T13:00:00.000Z", priority: "none", tags: [], project_id: project }, { id: 2, title: "Done one", status: "done", due_at: null, priority: "none", tags: [], project_id: null }] });
         }
-        if (path === "/questions") return send(200, { questions: [{ id: 1, kind: "subscription" }, { id: 2, kind: "task_proposal" }, { id: 3, kind: "contradiction" }, { id: 4, kind: "project_question" }] });
+        if (path === "/questions") return send(200, { questions: [{ id: 1, kind: "new_kind" }, { id: 2, kind: "task_proposal" }, { id: 3, kind: "merge" }, { id: 4, kind: "project_question" }] });
         if (path === "/modules/goals/today") return send(200, { data: { goals: [] } });
       }
       if (req.method === "POST" && url.pathname === "/api/agent") {
@@ -104,8 +104,8 @@ describe("the HTTP backend", () => {
 });
 
 describe("the context reader", () => {
-  it("counts memory questions apart from proposal cards", () => {
-    expect(countQuestions([{ kind: "subscription" }, { kind: "task_proposal" }, { kind: "habit_proposal" }, { kind: "contradiction" }, { kind: "orphan" }, { kind: "project_question" }])).toEqual({ memory: 2, suggestions: 1, projects: 1, cards: 2 });
+  it("counts memory questions apart from proposals, project questions and unknown kinds", () => {
+    expect(countQuestions([{ kind: "new_kind" }, { kind: "task_proposal" }, { kind: "other_kind" }, { kind: "merge" }, { kind: "orphan" }, { kind: "project_question" }])).toEqual({ memory: 2, suggestions: 1, projects: 1, cards: 2 });
   });
 
   it("reads the open tasks for the week or the project in focus, and keeps the last good ones when the backend stops", async () => {

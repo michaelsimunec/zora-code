@@ -3,7 +3,7 @@
 // list. When the backend is slow or down the panel says so at once, with when it last heard, and
 // nothing else in the app waits on it.
 import { whyUnreachable, type Backend, type Task } from "./backend.js";
-import { questionViews, taskViews, type QuestionView, type SessionHint } from "./questions.js";
+import { MEMORY_KINDS, questionViews, taskViews, type QuestionView, type SessionHint } from "./questions.js";
 
 export interface QuestionCounts {
   /** Memory questions: facts the assistant wants confirmed. */
@@ -12,7 +12,7 @@ export interface QuestionCounts {
   suggestions: number;
   /** Decisions a project waits on. */
   projects: number;
-  /** Every other proposal card (a habit, a subscription, and so on). */
+  /** Every other kind: cards the app lists with a link and the assistant answers. */
   cards: number;
 }
 
@@ -29,12 +29,15 @@ export interface BackendContext {
   assistant_url: string;
 }
 
-/** Question kinds that are proposal cards rather than memory questions. */
-const CARD_KINDS: Record<string, keyof QuestionCounts> = { task_proposal: "suggestions", project_question: "projects", subscription: "cards", habit_proposal: "cards", trade_idea: "cards" };
+/** Question kinds with their own count; memory kinds count as memory, and any other kind as a card. */
+const COUNTED: Record<string, keyof QuestionCounts> = { task_proposal: "suggestions", project_question: "projects" };
 
 export function countQuestions(rows: { kind?: string }[]): QuestionCounts {
   const c: QuestionCounts = { memory: 0, suggestions: 0, projects: 0, cards: 0 };
-  for (const r of rows) c[CARD_KINDS[r.kind ?? ""] ?? "memory"] += 1;
+  for (const r of rows) {
+    const k = r.kind ?? "";
+    c[COUNTED[k] ?? (MEMORY_KINDS.has(k) ? "memory" : "cards")] += 1;
+  }
   return c;
 }
 

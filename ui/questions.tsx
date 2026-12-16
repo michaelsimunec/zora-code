@@ -90,7 +90,7 @@ function openOutside(url: string) {
 function Detail({ text }: { text: string }) {
   const [full, setFull] = useState(false);
   if (!text) return null;
-  // A business question can run to eighteen lines; three and a Show all keep the card answerable.
+  // A project question can run to eighteen lines; three and a Show all keep the card answerable.
   const long = text.length > 260 || text.split("\n").length > 3;
   return (
     <div class="q-detail">
@@ -123,21 +123,13 @@ function QuestionCard({
 }) {
   const [picks, setPicks] = useState<string[]>([]);
   const [note, setNote] = useState("");
-  const [amount, setAmount] = useState("");
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     if (focused) ref.current?.scrollIntoView({ block: "nearest" });
   }, [focused]);
   const toggle = (o: string) =>
     setPicks((cur) => (cur.includes(o) ? cur.filter((x) => x !== o) : q.multi ? [...cur, o] : [o]));
-  const amountOk = !q.needs_amount || Number(amount) > 0;
-  const choose = (value: string) => {
-    if (q.route === "money" && value === "accept" && !amountOk) return;
-    onAnswer(q, {
-      choice: value,
-      ...(q.route === "money" && value === "accept" && amount ? { amount: Number(amount) } : {}),
-    });
-  };
+  const choose = (value: string) => onAnswer(q, { choice: value });
   const open = q.space && assistantUrl ? `${assistantUrl}/${q.space}` : "";
   const t = q.task;
   // Every number the task names is answered in the file: it only needs closing.
@@ -168,7 +160,7 @@ function QuestionCard({
       )}
       <Detail text={q.detail} />
 
-      {q.route === "business" && (
+      {q.route === "project" && (
         <>
           {q.options.length > 0 && (
             <div class="q-opts" role="group" aria-label={q.multi ? "Pick any" : "Pick one"}>
@@ -213,21 +205,6 @@ function QuestionCard({
           }}
         />
       )}
-      {q.route === "money" && q.needs_amount && (
-        <label class="q-amount">
-          <span class="muted">Amount</span>
-          <input
-            type="number"
-            min="0"
-            step="0.01"
-            inputMode="decimal"
-            value={amount}
-            placeholder="0.00"
-            onInput={(e) => setAmount((e.target as HTMLInputElement).value)}
-          />
-          <span class="muted">the receipt had none</span>
-        </label>
-      )}
 
       <div class="q-actions">
         {t ? (
@@ -262,7 +239,7 @@ function QuestionCard({
               </button>
             </>
           )
-        ) : q.route === "business" ? (
+        ) : q.route === "project" ? (
           <button
             class="btn primary sm"
             disabled={!picks.length && !note.trim()}
@@ -282,7 +259,6 @@ function QuestionCard({
             <button
               key={c.value}
               class={c.quiet ? "btn ghost sm" : "btn sm"}
-              disabled={q.route === "money" && c.value === "accept" && !amountOk}
               onClick={() => choose(c.value)}
               title={focused && i < 9 ? `Press ${i + 1}` : undefined}
             >
@@ -367,9 +343,9 @@ export function QuestionsSheet(p: {
       else if (k === "l" && q) putAway(q);
       else if (k === "r") feed.reload();
       else if (e.key === "1" && q?.task && q.task.refs.length && q.task.refs.every((r) => !r.open)) answer(q, { choice: "done" });
-      else if (/^[1-9]$/.test(e.key) && q && q.route !== "business" && q.route !== "link" && q.route !== "task") {
+      else if (/^[1-9]$/.test(e.key) && q && q.route !== "project" && q.route !== "link" && q.route !== "task") {
         const c = q.choices[Number(e.key) - 1];
-        if (!c || (q.route === "money" && c.value === "accept" && q.needs_amount)) return;
+        if (!c) return;
         answer(q, { choice: c.value });
       } else return;
       e.preventDefault();

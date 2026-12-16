@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Question } from "./api";
 import { QUESTION_LATER_MS, visibleQuestions } from "./questions";
 
-const q = (id: number): Question => ({ key: `q:${id}`, task: null, id, ids: [id], kind: "confirm", group: "Memory", space: "memory", title: `Q${id}`, detail: "", choices: [], route: "memory", options: [], multi: false, needs_amount: false, created_at: null });
+const q = (id: number): Question => ({ key: `q:${id}`, task: null, id, ids: [id], kind: "confirm", group: "Memory", space: "memory", title: `Q${id}`, detail: "", choices: [], route: "memory", options: [], multi: false, created_at: null });
 
 describe("visibleQuestions", () => {
   it("hides a question set aside until its time is up", () => {

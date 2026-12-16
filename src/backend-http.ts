@@ -6,7 +6,7 @@ import type { Backend, BackendProject, CalendarEvent, Task, TaskQuery, TodaySnap
 import { answerCalls, type Answer, type QuestionRow } from "./questions.js";
 
 /** Event types after which the questions can have changed. */
-const QUESTION_EVENTS = new Set(["question", "item", "habit", "money", "project", "trade"]);
+const QUESTION_EVENTS = new Set(["question", "item", "project"]);
 
 export class HttpBackend implements Backend {
   readonly mock = false;

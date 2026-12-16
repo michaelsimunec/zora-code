@@ -117,16 +117,18 @@ cards; the payload fields it reads are:
 | Kind | Payload | Answered with |
 | --- | --- | --- |
 | `task_proposal` | `title`, `why`, `project` | `projects.answer_suggestion` |
-| `habit_proposal` | `name`, `cadence`, `target_per_week`, `why` | `habits.answer_proposal` |
-| `subscription` | `merchant`, `name`, `amount`, `currency`, `cadence`, `next_date`, `kind` | `money.answer_proposal` |
 | `project_question` | `project`, `qid`, `title`, `text`, `why`, `options`, `multi` | `projects.answer_question` |
-| `tidy_confirm` | `title`, `reason`, `evidence`, `project` | `tidy.answer` |
-| `trade_idea` | `symbol`, `direction`, `setup` | Shown only, answered in the assistant |
-| `contradiction`, `entity_link`, `entity_create`, `category`, `merge`, `duplicate`, `orphan`, `tag_merge` | per kind (`predicate`, `old`, `new`, `name`, `a`, `b`, `text` and so on) | `POST /questions/{id}/answer` |
-| anything else | any | Shown only, answered in the assistant |
+| `entity_create` | `name`, `kind` | `POST /questions/{id}/answer` |
+| `category` | `text`, `suggestions` | `POST /questions/{id}/answer` |
+| `merge` | `a`, `b` | `POST /questions/{id}/answer` |
+| `duplicate` | `a`, `b`, `kind` | `POST /questions/{id}/answer` |
+| `orphan` | `name`, `kind` | `POST /questions/{id}/answer` |
+| `confirm` | `name`, `predicate`, `object` | `POST /questions/{id}/answer` |
+| anything else | any | Listed with a link, answered in the assistant |
 
-The memory kinds (the second last row) are facts the assistant wants confirmed. The panel counts
-any kind it does not know as one of them.
+The last six named kinds are memory questions: facts the assistant wants confirmed, each answered
+with one of the choices the card shows. A kind the app does not know is still listed, so nothing
+the assistant asks is hidden, and it counts under "cards" in the backend panel.
 
 ## HTTP routes
 
@@ -161,9 +163,6 @@ The body is `{ "path": string, "body": object }`. The answer is `{ "result": ...
 | `/tools/projects.decide` | `{ "input": { "slug": "...", "text": "..." } }` | anything |
 | `/tools/projects.answer_suggestion` | `{ "input": { "question_id": 1, "accept": true } }` | anything |
 | `/tools/projects.answer_question` | `{ "input": { "question_id": 1, "picks": ["..."], "note": "...", "decision": false } }` | anything |
-| `/tools/habits.answer_proposal` | `{ "input": { "question_id": 1, "accept": true } }` | anything |
-| `/tools/money.answer_proposal` | `{ "input": { "question_id": 1, "accept": true, "amount": 9.99 } }` | anything |
-| `/tools/tidy.answer` | `{ "input": { "question_id": 1, "close": true } }` | anything |
 | `/questions/{id}/answer` | `{ "choice": "..." }` | anything |
 | `/notes` | `{ "title": "...", "body": "...", "kind": "session_handoff" \| "decision", "from": "zora-code" }` | `{ "id": 7 }` |
 
@@ -178,8 +177,7 @@ with a non-2xx status.
 ### Live events: `GET /api/events`
 
 A server-sent event stream (`text/event-stream`). Only the event name is read; data is ignored.
-After an event named `question`, `item`, `habit`, `money`, `project` or `trade`, the app reads the
-questions again. Other names are ignored.
+After an event named `question`, `item` or `project`, the app reads the questions again. Other names are ignored.
 
 ```
 event: question

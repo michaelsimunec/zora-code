@@ -113,10 +113,9 @@ export interface Question {
   title: string;
   detail: string;
   choices: { label: string; value: string; quiet?: boolean }[];
-  route: "memory" | "suggestion" | "habit" | "money" | "business" | "task" | "tidy" | "link";
+  route: "memory" | "suggestion" | "project" | "task" | "link";
   options: string[];
   multi: boolean;
-  needs_amount: boolean;
   created_at: string | null;
 }
 
@@ -129,7 +128,6 @@ export interface QuestionAnswer {
   choice?: string;
   picks?: string[];
   note?: string;
-  amount?: number;
 }
 
 /** One recommended session on the home page. */

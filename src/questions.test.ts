@@ -6,24 +6,20 @@ const row = (id: number, kind: string, payload: Record<string, unknown>, created
 describe("questionViews", () => {
   it("turns each kind into a question with its answers and its route", () => {
     const v = questionViews([
-      row(1, "contradiction", { predicate: "relationship_to_user", old: [{ object: "friend" }], new: "good friend" }),
-      row(2, "habit_proposal", { name: "Daily task check-in", cadence: "daily", target_per_week: 7, why: "Asked for it" }),
-      row(3, "subscription", { merchant: "Example VPN Co", name: "VPN subscription renewal", amount: null, currency: "CAD", cadence: "yearly", kind: "subscription" }),
+      row(1, "merge", { a: "Trail Log", b: "Trail-Log" }),
       row(4, "project_question", { project: "recipe-box", qid: "Q25", title: "The home page mockup", text: "Six things", options: ["A", "B"], multi: true }),
-      row(5, "trade_idea", { symbol: "BTC", direction: "long", setup: "pullback" }),
-      row(6, "task_proposal", { project: "x", title: "Check warmup", why: "Deliverability" }),
+      row(5, "new_kind", {}),
+      row(6, "task_proposal", { project: "x", title: "Check the importer", why: "It crashed once" }),
       row(7, "category", { text: "a note", suggestions: [] }),
     ]);
-    expect(v.map((q) => q.group)).toEqual(["Businesses", "Projects", "Habits", "Money", "Memory", "Memory", "Markets"]);
+    expect(v.map((q) => q.group)).toEqual(["Projects", "Projects", "Memory", "Memory", "Other"]);
     const by = (id: number) => v.find((q) => q.id === id)!;
-    expect(by(1)).toMatchObject({ route: "memory", title: 'relationship to user: "friend" or "good friend"?' });
-    expect(by(1).choices.map((c) => c.value)).toEqual(["old", "new"]);
-    expect(by(2)).toMatchObject({ route: "habit", title: 'Track "Daily task check-in" as a habit?', detail: "Asked for it\ndaily, 7 a week" });
-    expect(by(3)).toMatchObject({ route: "money", needs_amount: true, title: "Add Example VPN Co as a subscription?" });
-    expect(by(4)).toMatchObject({ route: "business", options: ["A", "B"], multi: true, title: "The home page mockup" });
+    expect(by(1)).toMatchObject({ route: "memory", title: 'Merge "Trail Log" into "Trail-Log"?' });
+    expect(by(1).choices.map((c) => c.value)).toEqual(["yes", "no"]);
+    expect(by(4)).toMatchObject({ route: "project", options: ["A", "B"], multi: true, title: "The home page mockup", detail: "Six things\nProject: recipe-box" });
     expect(by(5).route).toBe("link");
-    expect(by(6).route).toBe("suggestion");
-    // A tag question with nothing to pick is answered in Memory.
+    expect(by(6)).toMatchObject({ route: "suggestion", title: 'Add the task "Check the importer"?' });
+    // A tag question with nothing to pick is answered in the assistant.
     expect(by(7).route).toBe("link");
     expect(by(1).created_at).toBe("2026-09-28T05:00:00Z");
   });
@@ -48,19 +44,17 @@ describe("answerCalls", () => {
     ]);
   });
 
-  it("sends a card to its module's own tool", () => {
-    expect(answerCalls({ id: 2, route: "habit", choice: "accept" })).toEqual([{ path: "/tools/habits.answer_proposal", body: { input: { question_id: 2, accept: true } } }]);
+  it("sends a proposal or a project question to its tool", () => {
+    expect(answerCalls({ id: 6, route: "suggestion", choice: "accept" })).toEqual([{ path: "/tools/projects.answer_suggestion", body: { input: { question_id: 6, accept: true } } }]);
     expect(answerCalls({ id: 6, route: "suggestion", choice: "reject" })[0]!.body).toEqual({ input: { question_id: 6, accept: false } });
-    expect(answerCalls({ id: 3, route: "money", choice: "accept", amount: 129.99 })[0]).toEqual({ path: "/tools/money.answer_proposal", body: { input: { question_id: 3, accept: true, amount: 129.99 } } });
-    expect(answerCalls({ id: 3, route: "money", choice: "reject", amount: 5 })[0]!.body).toEqual({ input: { question_id: 3, accept: false } });
-    expect(answerCalls({ id: 4, route: "business", picks: ["A"], note: "  and more " })[0]).toEqual({
+    expect(answerCalls({ id: 4, route: "project", picks: ["A"], note: "  and more " })[0]).toEqual({
       path: "/tools/projects.answer_question",
       body: { input: { question_id: 4, picks: ["A"], note: "and more", decision: false } },
     });
   });
 
   it("refuses an empty answer and anything answered only in the assistant", () => {
-    expect(() => answerCalls({ id: 4, route: "business", picks: [], note: " " })).toThrow();
+    expect(() => answerCalls({ id: 4, route: "project", picks: [], note: " " })).toThrow();
     expect(() => answerCalls({ id: 5, route: "link" })).toThrow();
     expect(() => answerCalls({ id: 1, route: "memory" })).toThrow();
   });
