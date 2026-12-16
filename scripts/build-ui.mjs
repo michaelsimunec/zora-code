@@ -66,7 +66,7 @@ writeFileSync(
   join(out, "icon.svg"),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#3470e4"/><path d="M10 11h12l-12 10h12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 );
-// Claude Code's Zora themes from the same tokens (L2); the service installs them into ~/.claude/themes.
+// Claude Code's Zora themes from the same tokens; the service installs them into ~/.claude/themes.
 const sets = tokenSets(readFileSync(join(root, "ui", "tokens.css"), "utf8"), readFileSync(join(root, "ui", "tokens-code.css"), "utf8"));
 mkdirSync(join(out, "claude-themes"), { recursive: true });
 for (const name of ["light", "dark"]) writeFileSync(join(out, "claude-themes", `zora-${name}.json`), `${JSON.stringify(claudeTheme(sets[name], name), null, 2)}\n`);

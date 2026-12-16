@@ -255,7 +255,7 @@ export function HomeSheet(p: {
       .then((r) => {
         setFailed(false);
         const cur = shownRef.current;
-        // A newer set never swaps itself in while this one is being read (research 17).
+        // A newer set never swaps itself in while this one is being read.
         if (
           !refresh &&
           cur &&
@@ -313,7 +313,7 @@ export function HomeSheet(p: {
     p.onStartRec(r, prompt);
   };
 
-  // The digits start a session and R asks for a new set (research 24), while nothing is being typed.
+  // The digits start a session and R asks for a new set, while nothing is being typed.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;

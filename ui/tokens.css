@@ -7,9 +7,8 @@
   Two themes. :root is light. The dark block is applied either by the system preference or by
   data-theme on <html>, which the theme button in the sidebar writes.
 
-  Dark is not the light theme inverted. It is built on the three findings the research is
-  unanimous about: no pure black, because white text on it haloes on OLED; elevation by
-  lightness rather than by shadow, because a shadow does not read on a dark ground; and
+  Dark is not the light theme inverted. It rests on three rules: no pure black, because white text on it
+  haloes on OLED; elevation by lightness rather than by shadow, because a shadow does not read on a dark ground; and
   accents desaturated, because a saturated hue vibrates against a dark surface. Every pair
   below is checked against WCAG 2.2: body text at 4.5:1 or better, headings at 7:1, and
   anything that carries meaning without text (a border, a domain mark) at 3:1.

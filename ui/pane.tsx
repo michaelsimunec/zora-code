@@ -1,4 +1,4 @@
-// A Claude pane on the sheet (L11): a title bar of its own and an empty host the native shell draws
+// A Claude pane on the sheet: a title bar of its own and an empty host the native shell draws
 // claude.ai or Claude Design over. The terminal sheet stays laid out underneath, so Claude Code's
 // screen is never resized by a switch. While something covers the sheet (a popover, a dialog, the
 // floating sidebar) the pane is hidden, because a native view always draws above the page.
