@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: "22"
           cache: pnpm
+      - name: Install zsh for the quick action test
+        run: sudo apt-get update && sudo apt-get install -y zsh
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Type check
