@@ -2,8 +2,9 @@
 // with the folder it runs in, why it matters, and the prompt to start it with. Claude picks them
 // with `claude -p` on this machine, on the user's own Claude login, from what the backend knows: the
 // tasks, the goals and today's check-in, the projects, and the sessions just finished. The last good
-// set is kept in home.json; while a new one is made, when Claude cannot be reached, or with the mock
-// backend, a plain set built from the tasks stands in and says so.
+// set is kept in home.json; while a new one is made, or when Claude cannot be reached, a plain set
+// built from the tasks stands in and says so. With the mock backend the caller passes a runner that
+// answers with a pre-written set instead of calling Claude.
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

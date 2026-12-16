@@ -11,6 +11,7 @@ import { createLocalServer } from "./local.js";
 import { claudeArgs, SessionManager } from "./sessions.js";
 import { openStore } from "./store.js";
 import { FakePty } from "./test-helpers.js";
+import { DEMO_PROJECTS } from "./mock/data.js";
 import { MockBackend } from "./mock/backend.js";
 import { encodeCwd } from "./transcripts.js";
 
@@ -143,6 +144,19 @@ describe("the service over HTTP", () => {
     const hist = await call("GET", "/history");
     expect((hist.body["sessions"] as { id: number; title: string }[]).find((r) => r.id === sa.id)?.title).toBe("Engine notes");
     expect((hist.body["sessions"] as { end_reason: string }[]).every((r) => r.end_reason === "ended by the user")).toBe(true);
+  });
+
+  it("gives Home the pre-written demo set with the mock backend, without calling Claude", async () => {
+    for (const p of DEMO_PROJECTS) mkdirSync(join(cfg.projectsDir, p.slug), { recursive: true });
+    let r = await call("GET", "/home");
+    for (let i = 0; i < 20 && r.body["source"] !== "claude"; i++) {
+      await new Promise((ok) => setTimeout(ok, 25));
+      r = await call("GET", "/home");
+    }
+    expect(r.body).toMatchObject({ source: "claude", error: null });
+    const recs = r.body["recommendations"] as { directory: string; task_ids: number[] }[];
+    expect(recs).toHaveLength(4);
+    expect(recs[0]).toMatchObject({ directory: join(cfg.projectsDir, "recipe-box"), task_ids: [101] });
   });
 
   it("adds and removes folders", async () => {

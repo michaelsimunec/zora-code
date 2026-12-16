@@ -44,6 +44,7 @@ import {
   type HomeTask,
 } from "./home.js";
 import { WIDGETS, WidgetReader, type WidgetId } from "./widgets.js";
+import { demoRecommendations } from "./mock/data.js";
 
 export interface LocalDeps {
   cfg: Config;
@@ -268,12 +269,12 @@ export function createLocalServer(d: LocalDeps): Server {
   }
 
   // The home page's recommended sessions: Claude on this machine picks them from what the backend
-  // knows. With the mock backend there is nobody's real work to plan, so the plain set from the
-  // tasks stands in and Claude is never called.
+  // knows. With the mock backend a pre-written set for the demo projects stands in for Claude's
+  // answer, so Home looks like normal use and Claude is never called.
   const recommender = new HomeRecommender(
     join(cfg.dataDir, "home.json"),
     backend.mock
-      ? () => Promise.reject(new Error("recommendations are off with the mock backend"))
+      ? async () => demoRecommendations()
       : (prompt) => claudeRunner(d.claudeBin() ?? cfg.claudeBin, HOME_CWD(cfg.dataDir))(prompt),
     log,
   );

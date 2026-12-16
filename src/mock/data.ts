@@ -102,3 +102,46 @@ export function demoQuestions(now: Date): QuestionRow[] {
     },
   ];
 }
+
+/**
+ * Home's recommended sessions for the demo, written ahead in the shape `claude -p` answers with, so
+ * Home looks the way it does in normal use without calling Claude. Folder ids are the demo projects'.
+ */
+export function demoRecommendations(): unknown {
+  return {
+    recommendations: [
+      {
+        title: "Fix the fraction parsing in the ingredient parser",
+        why: "It was due yesterday and it is high priority. Scaling servings, the next milestone, depends on it.",
+        folder_id: "project:recipe-box",
+        prompt: 'Let\'s fix task #101: the ingredient parser should read fractions like "1 1/2" and "3/4 cup". Read the parser and its tests first, add failing tests for the cases, then fix it.',
+        task_ids: [101],
+        effort: "focused",
+      },
+      {
+        title: "Write up SQLite or Postgres for Trail Log",
+        why: "The decision is due tomorrow and blocks the GPX import. A short comparison is enough to decide.",
+        folder_id: "project:trail-log",
+        prompt: "Let's settle task #103. Read plan.md, then write docs/database.md comparing SQLite and Postgres for this app (one user, a phone, routes with a few thousand points), and end with a recommendation.",
+        task_ids: [103],
+        effort: "quick",
+      },
+      {
+        title: "Add the serving-size slider",
+        why: "Due today, and it is the visible half of the scaling milestone once the parser is fixed.",
+        folder_id: "project:recipe-box",
+        prompt: "Let's work on task #102: a serving-size slider on the recipe page that scales every ingredient. Tell me how you would build it before you start.",
+        task_ids: [102],
+        effort: "focused",
+      },
+      {
+        title: "Support the semicolon CSV format in Budget CLI",
+        why: "Low priority, but a quick win for this week's goal of shipping one feature.",
+        folder_id: "project:budget-cli",
+        prompt: "Let's work on task #105: read bank exports that use semicolons as the separator and commas for decimals. Add a sample file and a test first.",
+        task_ids: [105],
+        effort: "quick",
+      },
+    ],
+  };
+}
