@@ -138,6 +138,8 @@ export function buildGroups(o: { sessions: SessionView[]; openIds: number[]; fol
   for (const f of o.folders) {
     const key = `folder:${f.path}`;
     if (taken.has(key)) continue;
+    // A listed folder that is a project's own folder (or inside one) is that project's row already.
+    if (o.projects?.projects.some((p) => inside(f.path, p.dir))) continue;
     const last = lastIn(f.path);
     const branch = o.projects?.local.find((l) => l.path === f.path)?.branch;
     closed.push({ key, kind: "local", label: folderName(f), sub: branch ? `On ${branch}` : last ? "Local folder" : "No sessions yet", dir: f.path, letter: letterOf(f.label), hue: domainAt(f.path, o.projects, o.folders), last });

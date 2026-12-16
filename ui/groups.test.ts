@@ -84,4 +84,9 @@ describe("the title bar's folder", () => {
     expect(shortPath("/home/u/code/notes", "/home/u")).toBe("~/code/notes");
     expect(shortPath("/home/u/code/clients/a-very-long-folder-name-for-a-recipe-box-with-a-planner", "/home/u")).toBe("~/code/…/a-very-long-folder-name-for-a-recipe-box-with-a-planner");
   });
+  it("lists a folder that is a project's own folder once, as the project", () => {
+    const both: Folder[] = [...folders, { path: "/home/u/projects/trail-log", label: "Trail Log" }];
+    const { closed } = buildGroups({ sessions: [], openIds: [], folders: both, projects, lastByDir: {} });
+    expect(closed.filter((c) => c.dir === "/home/u/projects/trail-log").map((c) => c.key)).toEqual(["project:trail-log"]);
+  });
 });
