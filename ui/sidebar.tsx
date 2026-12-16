@@ -628,9 +628,10 @@ export function Sidebar(p: SidebarProps) {
             class="line"
             title="How long a closed tab's session keeps running. Ended sessions are saved and can be reopened either way."
           >
-            <span class="grow ell">Closed tabs end after</span>
+            <span class="grow wrap-label">Keep closed tabs running for</span>
             <select
               class="select sm"
+              aria-label="Keep closed tabs running for"
               value={String(p.state.detach_minutes)}
               onChange={(e) => p.onDetach(Number((e.target as HTMLSelectElement).value))}
             >
