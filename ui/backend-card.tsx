@@ -130,7 +130,7 @@ export function tasksSummary(z: BackendLive): Seg[] {
 export function TasksBody({ z, onNote }: { z: BackendLive; onNote: (t: string) => void }) {
   const [done, setDone] = useState<number[]>([]);
   const ctx = z.ctx;
-  const dash = ctx?.assistant_url ?? "";
+  const assistantUrl = ctx?.assistant_url ?? "";
   const complete = async (t: Task) => {
     setDone((d) => [...d, t.id]);
     try {
@@ -156,10 +156,10 @@ export function TasksBody({ z, onNote }: { z: BackendLive; onNote: (t: string) =
         <span class="muted">
           {z.slug && z.projectTitle ? `Open in ${z.projectTitle}` : "Today and this week"}
         </span>
-        {dash && (
+        {assistantUrl && (
           <button
             class="link-btn"
-            onClick={() => openOutside(`${dash}/tasks`)}
+            onClick={() => openOutside(`${assistantUrl}/tasks`)}
             title="Open the tasks in the assistant"
           >
             Open
