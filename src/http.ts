@@ -5,7 +5,7 @@ import type { WebSocket } from "ws";
 import type { Sink } from "./sessions.js";
 
 export function log(o: Record<string, unknown>, msg: string): void {
-  process.stdout.write(`${JSON.stringify({ level: 30, time: new Date().toISOString(), service: "zora-term", ...o, msg })}\n`);
+  process.stdout.write(`${JSON.stringify({ level: 30, time: new Date().toISOString(), service: "zora-code", ...o, msg })}\n`);
 }
 
 export function json(res: ServerResponse, code: number, body: unknown): void {
