@@ -1,24 +1,27 @@
 # Zora Code
 
 [![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![Electron 44](https://img.shields.io/badge/Electron-44-47848f?logo=electron&logoColor=white)](https://www.electronjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-CLI-d97757)](https://docs.claude.com/en/docs/claude-code)
-[![Tests: 209](https://img.shields.io/badge/tests-209%20passing-2ea44f)](#tests)
+[![Tests: 219](https://img.shields.io/badge/tests-219%20passing-2ea44f)](#tests)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-Claude Code sessions in a browser tab on your own machine, with a home screen, a questions page and a side panel of tasks that come from a personal assistant. The assistant sits behind one small interface, and a mock version with made-up data is included, so the whole app runs with nothing else installed.
+A desktop app (Electron) for running Claude Code across project folders. Each folder's sessions run in tabs, with claude.ai and Claude Design open in panes beside them, and a home screen, a questions page and a tasks panel that come from a personal assistant. The assistant sits behind one small interface, and a mock version with made-up data is included, so the whole app runs with nothing else installed.
 
-This is the public version of the terminal app I use every day with my own private assistant, Zora. The assistant itself is not in this repo. What is here is the app, the interface it talks through, and a mock backend that shows how the two fit together.
+This is the public version of the app I use every day with my own private assistant, Zora. The assistant itself is not in this repo. What is here is the app, the interface it talks through, and a mock backend that shows how the two fit together.
 
 ![Home](docs/images/home.jpg)
 
-**[What it does](#what-it-does)** · **[How it fits together](#how-it-fits-together)** · **[Quick start](#quick-start)** · **[Configuration](#configuration)** · **[Your own backend](#plugging-in-your-own-backend)** · **[Tests](#tests)**
+**[What it does](#what-it-does)** · **[How it fits together](#how-it-fits-together)** · **[Project folders](#how-a-project-folder-is-laid-out)** · **[Quick start](#quick-start)** · **[Configuration](#configuration)** · **[Your own backend](#plugging-in-your-own-backend)** · **[Tests](#tests)**
 
 ## What it does
 
-Claude Code runs in a terminal, and a terminal knows nothing about the rest of my day. This app was built to put the two side by side: real Claude Code sessions in browser tabs, next to the tasks, decisions and questions my assistant is holding for me.
+Claude Code runs in a terminal, and a terminal knows nothing about the rest of my day or about the other projects I have going. This app was built to put all of it in one window: real Claude Code sessions in tabs, grouped by the project folder they run in, next to the tasks, decisions and questions my assistant is holding for me.
 
-From there, the home screen suggests which sessions are worth starting now, each with the folder it runs in and a prompt to start it with. When a session ends, a short handoff note goes back to the assistant, so the next session (or the next day) picks up where this one stopped.
+The sidebar lists the assistant's projects and the folders you have added, each with its colour (from its domain: work, personal projects, learning or admin), and under each one the sessions running in it. A project also shows its status and open tasks, and a git folder its branch. A session can only start inside a folder on the list.
+
+From there, the home screen suggests which sessions are worth starting now, each with the folder it runs in and a prompt to start it with. When a session ends, a short handoff note is written to the folder's `HANDOFF.md` and sent to the assistant, so the next session (or the next day) picks up where this one stopped.
 
 ![Questions](docs/images/questions.jpg)
 
@@ -26,15 +29,20 @@ The Questions page gathers everything that waits on an answer: decisions a proje
 
 ![A Claude Code session](docs/images/session.jpg)
 
-Each tab is a real Claude Code process on your machine, run through a pseudo terminal, so everything Claude Code does in a normal terminal works the same here. Closing a tab does not end the session right away. It keeps running for a while (30 minutes by default) and can be picked up again from the sidebar.
+Each tab is a real Claude Code process on your machine, run through a pseudo terminal, so everything Claude Code does in a normal terminal works the same here. Closing a tab does not end the session right away. It keeps running for a while (30 minutes by default) and can be picked up again from the sidebar. Beside it, the timeline shows each turn of the session (the prompt, the tools it used, the files it changed and the commits it made), read from Claude Code's own transcript.
 
 The side panel shows this week's tasks (or a project's own tasks when you are in its folder, as above), today's goals and calendar, and how the current session is going.
+
+In the desktop window, claude.ai and Claude Design open as panes over the same sheet as the terminals (Shift+Cmd+C and Shift+Cmd+D). They stay loaded when you switch away, and the sign-in is kept between launches. Links that leave Anthropic's sites open in your default browser. Closing the window only hides it, so sessions keep running; Cmd+Q quits.
 
 ## How it fits together
 
 ```mermaid
 flowchart TB
-    UI["Browser UI<br/>Preact + xterm.js"]
+    subgraph WIN["Desktop window (Electron)"]
+        UI["The app page<br/>Preact + xterm.js"]
+        PANES["claude.ai and Claude Design panes"]
+    end
     SVC["Local service<br/>Node, HTTP + WebSocket on 127.0.0.1"]
     IF{{"Backend interface<br/>src/backend.ts"}}
     MOCK["MockBackend<br/>made-up data in memory"]
@@ -50,23 +58,67 @@ flowchart TB
     PTY <--> CLI
 ```
 
-The browser never talks to the assistant directly. The local service does, through one interface with twelve methods plus two properties: read tasks, goals, calendar, projects and questions; complete a task, answer a question, write a note, and a few more. `BACKEND_URL` decides which version is used. With it unset, the mock runs and nothing leaves the machine.
+The desktop window is a thin shell: one view loads the local service's page, and the panes are separate browser views it places where the page asks. The same page also works in a normal browser tab, without the panes.
+
+The page never talks to the assistant directly. The local service does, through one interface with twelve methods plus two properties: read tasks, goals, calendar, projects and questions; complete a task, answer a question, write a note, and a few more. `BACKEND_URL` decides which version is used. With it unset, the mock runs and nothing leaves the machine.
 
 ## Features
 
 | Feature | What it does |
 | --- | --- |
-| Claude Code tabs | Real Claude Code sessions in the browser, through node-pty and xterm.js |
+| Desktop window | Electron window with the app, plus claude.ai and Claude Design panes that stay signed in |
+| Claude Code tabs | Real Claude Code sessions, through node-pty and xterm.js |
+| Project folders | Sessions grouped by project or folder in the sidebar, with a domain colour, and a project's status and open tasks; `folders.json` is the allowlist |
 | Sessions that outlast the tab | A closed tab keeps its session running for a set time, then ends it and saves it to reopen later |
 | Resume | Lists earlier Claude Code conversations in a folder, read from Claude Code's own transcripts |
+| Timeline | Each turn of a session with its tools, edited files and commits, read from the transcript as it grows |
 | Home | Two to five sessions worth starting now, picked by `claude -p` from your tasks, goals and recent work |
 | Questions | Every open decision, proposal and question from the assistant, answered in place |
 | Side panel | Tasks, Today, Calendar, Waiting, Ask, the current session and its timeline, in a layout you can drag and fold |
 | Handoff notes | A paragraph drafted from the session's timeline and diff, edited by you, saved to `HANDOFF.md` and sent to the assistant |
+| Slash palette | `/` lists Claude Code's commands plus the skills and custom commands the folder can use, with their descriptions |
+| File picker | `@` picks a file in the folder |
+| Docs | The folder's `docs/` pages, nested as they are on disk, with pinned files and links at the top |
 | Ship | The folder's checks, then commit, push and its own deploy, one step at a time, asking first |
-| Composer | `@` to pick a file, `/` to pick a Claude Code command or skill |
-| Docs | A read-only view of a folder's `docs/` pages |
 | Themes | Light and dark, with matching Claude Code themes so the terminal fits the page |
+
+## How a project folder is laid out
+
+A project is a folder. The app reads a few plain files from it, and none of them is required:
+
+```
+recipe-box/
+  README.md          the first "# " heading is the project's name in the sidebar
+  tasks.md           "- [ ] ..." lines under "## Open" are its open tasks
+  plan.md            numbered lines under "## Milestones" are its milestones
+  HANDOFF.md         handoff notes are added under "## Session log"
+  docs/              shown on the Docs page, subfolders nested
+    overview.md
+  .claude/
+    skills/          skills for this folder (each a folder with SKILL.md)
+    commands/        custom slash commands (one .md file each)
+  .zora-code.json    optional: Ship's checks and deploy step
+```
+
+The slash palette looks for skills and commands in the folder's own `.claude/`, then in the `.claude/` of every folder above it up to your home folder, then in `~/.claude`. Each one shows where it came from and the description from its front matter.
+
+The folder list lives in `folders.json` in the data folder. Each entry can set a label, a domain, and the Docs page's pins and links:
+
+```json
+{
+  "folders": [
+    {
+      "path": "/Users/you/code/recipe-box",
+      "label": "Recipe Box",
+      "domain": "personal-projects",
+      "docs": {
+        "pins": ["overview.md"],
+        "links": [{ "label": "Live site", "url": "https://example.com" }]
+      }
+    }
+  ]
+}
+```
 
 ## Quick start
 
@@ -74,13 +126,23 @@ You need macOS, or Linux with zsh, Node 22.13 or newer, pnpm 11, and [Claude Cod
 
 ```bash
 pnpm install
+pnpm app
+```
+
+`pnpm app` builds everything and opens the desktop window. If the local service is not already running, the window starts it (`node dist/index.js`) and stops it again when you quit.
+
+`pnpm install` runs Electron's own install script, which downloads the Electron binary for your platform. It is allowed in `pnpm-workspace.yaml` (pnpm blocks install scripts unless they are listed there).
+
+To use it in a browser instead, without the panes:
+
+```bash
 pnpm build
 pnpm start
 ```
 
 The service prints an address like `http://127.0.0.1:4710/?token=...`. Open it in your browser. The token is swapped for a cookie on the first visit, so later visits only need `http://127.0.0.1:4710`. Use 127.0.0.1 exactly: `localhost` is refused, since the service only accepts its own host name.
 
-On the first run with no backend set, a demo workspace is made in `~/.zora-code/demo/projects`: three made-up projects, each with a README, tasks and a plan. Home, Questions and the panel all run on the mock, and Home's suggestions are written ahead for the demo instead of asking Claude.
+On the first run with no backend set, a demo workspace is made in `~/.zora-code/demo/projects`: three made-up projects, each with a README, tasks, a plan and a docs page. Home, Questions and the panel all run on the mock, and Home's suggestions are written ahead for the demo instead of asking Claude.
 
 ## Configuration
 
@@ -89,7 +151,7 @@ Everything is set through environment variables.
 | Variable | Default | What it sets |
 | --- | --- | --- |
 | `ZORA_CODE_PORT` | `4710` | The port on 127.0.0.1 |
-| `ZORA_CODE_DATA` | `~/.zora-code` | Where sessions, settings and the folder list are kept |
+| `ZORA_CODE_DATA` | `~/.zora-code` | Where sessions, settings, the folder list and the desktop window's profile are kept |
 | `BACKEND_URL` | unset | Your assistant's base URL. Unset means the mock backend |
 | `BACKEND_TOKEN` | unset | Sent as `Authorization: Bearer <token>` when set |
 | `PROJECTS_DIR` | `<data>/projects`, or `<data>/demo/projects` with the mock | One folder per backend project, named by its slug |
@@ -111,6 +173,7 @@ There are two ways:
 ## Security
 
 - The service only listens on 127.0.0.1.
+- The desktop window's panes only browse claude.ai, claude.com and anthropic.com; every other link opens in your browser. Only claude.ai may use the microphone, notifications and the clipboard.
 - Every request needs the token printed at start. Requests from another origin or host name are refused.
 - Sessions only start in folders you have added to the list.
 - Ship and other actions that reach past your machine ask before they run.
@@ -130,7 +193,8 @@ src/              the local service
   questions.ts      turns the assistant's questions into cards and answers
   handoff.ts        handoff notes
   ship.ts           checks, commit, push, deploy
-ui/               the browser app (Preact, xterm.js)
+ui/               the app page (Preact, xterm.js)
+desktop/          the Electron window: main process, preload bridge, pane rules
 scripts/          the UI build (esbuild) and the Claude Code theme generator
 docs/             backend-api.md and the screenshots
 ```
@@ -142,7 +206,7 @@ pnpm test
 pnpm typecheck
 ```
 
-209 tests with Vitest. They cover the service over real HTTP and WebSocket with a fake terminal, `HttpBackend` against a stand-in server, the mock backend, Home's recommender with a fake Claude, the question cards and their answers, and the UI's pure logic. No test starts Claude Code or reaches the network.
+219 tests with Vitest. They cover the service over real HTTP and WebSocket with a fake terminal, `HttpBackend` against a stand-in server, the mock backend, Home's recommender with a fake Claude, the question cards and their answers, the desktop window's navigation, permission and shortcut rules, and the UI's pure logic. No test starts Claude Code or reaches the network.
 
 ## Licence
 
