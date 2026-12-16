@@ -18,6 +18,7 @@ import { Folders } from "./folders.js";
 import { log } from "./http.js";
 import { createLocalServer } from "./local.js";
 import { MockBackend } from "./mock/backend.js";
+import { whenParentGoes } from "./parent.js";
 import { ensureDemoWorkspace } from "./mock/workspace.js";
 import { claudeArgs, SessionManager, type Spawner } from "./sessions.js";
 import { openStore } from "./store.js";
@@ -114,12 +115,13 @@ async function main(): Promise<void> {
 }
 
 function shutdown(end: () => void | Promise<void>, server: { close(cb: () => void): unknown }): void {
-  for (const sig of ["SIGTERM", "SIGINT"] as const) {
-    process.on(sig, () => {
-      setTimeout(() => process.exit(0), 4000).unref();
-      void Promise.resolve(end()).finally(() => server.close(() => process.exit(0)));
-    });
-  }
+  const stop = () => {
+    setTimeout(() => process.exit(0), 4000).unref();
+    void Promise.resolve(end()).finally(() => server.close(() => process.exit(0)));
+  };
+  for (const sig of ["SIGTERM", "SIGINT"] as const) process.on(sig, stop);
+  // Started by the desktop window: stop when its pipe on stdin closes (src/parent.ts).
+  if (process.env["ZORA_CODE_PARENT"] === "stdin") whenParentGoes(process.stdin, stop);
 }
 
 main().catch((err: unknown) => {

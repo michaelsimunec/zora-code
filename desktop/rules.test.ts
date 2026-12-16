@@ -4,6 +4,7 @@ import {
   chromeUserAgent,
   composeUrl,
   forwardedKey,
+  pagePermissionAllowed,
   paneId,
   permissionAllowed,
 } from "./rules";
@@ -38,8 +39,25 @@ describe("allowedInPane", () => {
       "https://github.com/",
       "file:///etc/passwd",
       "not a url",
+      "data:text/html,<p>x</p>",
+      "blob:https://claude.ai/1234",
     ])
       expect(allowedInPane(u)).toBe(false);
+    expect(allowedInPane("about:blank")).toBe(true);
+  });
+});
+
+describe("pagePermissionAllowed", () => {
+  const page = "http://127.0.0.1:4710";
+  it("lets the app page notify and copy", () => {
+    expect(pagePermissionAllowed("notifications", "http://127.0.0.1:4710/", page)).toBe(true);
+    expect(pagePermissionAllowed("clipboard-sanitized-write", page, page)).toBe(true);
+  });
+  it("refuses other permissions and other origins", () => {
+    expect(pagePermissionAllowed("media", page, page)).toBe(false);
+    expect(pagePermissionAllowed("clipboard-read", page, page)).toBe(false);
+    expect(pagePermissionAllowed("notifications", "http://127.0.0.1:4711", page)).toBe(false);
+    expect(pagePermissionAllowed("notifications", "not a url", page)).toBe(false);
   });
 });
 

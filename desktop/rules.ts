@@ -33,7 +33,7 @@ export function allowedInPane(url: string): boolean {
   } catch {
     return false;
   }
-  if (u.protocol === "about:" || u.protocol === "blob:" || u.protocol === "data:") return true;
+  if (u.href === "about:blank") return true;
   if (u.protocol !== "https:") return false;
   const host = u.hostname.toLowerCase();
   return ALLOWED.some((d) => host === d || host.endsWith(`.${d}`));
@@ -55,6 +55,20 @@ export function permissionAllowed(permission: string, origin: string): boolean {
     "clipboard-sanitized-write",
     "fullscreen",
   ].includes(permission);
+}
+
+/**
+ * The app page's own permissions: notifications (a turn finished) and writing to the clipboard (copy
+ * buttons), and only for the page's own origin. Everything else is refused.
+ */
+export function pagePermissionAllowed(permission: string, origin: string, pageOrigin: string): boolean {
+  let o: string;
+  try {
+    o = new URL(origin).origin;
+  } catch {
+    return false;
+  }
+  return o === pageOrigin && (permission === "notifications" || permission === "clipboard-sanitized-write");
 }
 
 export interface KeyInput {

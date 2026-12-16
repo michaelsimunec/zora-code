@@ -25,13 +25,14 @@ import {
   chromeUserAgent,
   composeUrl,
   forwardedKey,
+  pagePermissionAllowed,
   paneId,
   permissionAllowed,
 } from "./rules";
 
 // The same two settings the service reads (src/config.ts), so the window finds the service it runs.
 const PORT = Number(process.env.ZORA_CODE_PORT ?? 4710);
-const DATA_DIR = process.env.ZORA_CODE_DATA ?? join(homedir(), ".zora-code");
+const DATA_DIR = process.env.ZORA_CODE_DATA ?? join(process.env.HOME ?? homedir(), ".zora-code");
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const TOKEN_FILE = join(DATA_DIR, "token");
 // The service's entry, from desktop/dist/main.js.
@@ -71,7 +72,12 @@ async function serviceUp(): Promise<boolean> {
 async function ensureService(): Promise<void> {
   if (await serviceUp()) return;
   const node = process.env.ZORA_CODE_NODE ?? "node";
-  service = spawn(node, [SERVICE_ENTRY], { env: process.env, stdio: ["ignore", "inherit", "inherit"] });
+  // stdin stays an open pipe: when this process ends, however it ends, the pipe closes and the
+  // service stops itself (ZORA_CODE_PARENT, src/parent.ts).
+  service = spawn(node, [SERVICE_ENTRY], {
+    env: { ...process.env, ZORA_CODE_PARENT: "stdin" },
+    stdio: ["pipe", "inherit", "inherit"],
+  });
   service.on("error", (e) => console.error(`zora-code desktop: could not start the service with ${node}: ${e.message}`));
   service.on("exit", (code) => {
     service = null;
@@ -279,12 +285,19 @@ function createWindow(): void {
     openOutside(url);
     return { action: "deny" };
   });
-  wc.on("will-navigate", (e) => {
-    if (!e.url.startsWith(`${ORIGIN}/`) && !e.url.startsWith("data:")) {
+  // The page view stays on the service's own pages (and the waiting page); anything else, by link or
+  // by redirect, opens in the default browser instead.
+  const stayOnPage = (e: { url: string; preventDefault: () => void }) => {
+    if (!e.url.startsWith(`${ORIGIN}/`) && !e.url.startsWith("data:text/html")) {
       e.preventDefault();
       openOutside(e.url);
     }
-  });
+  };
+  wc.on("will-navigate", stayOnPage);
+  wc.on("will-redirect", stayOnPage);
+  // The page's own session grants only what the page uses (rules.ts pagePermissionAllowed).
+  wc.session.setPermissionRequestHandler((w, permission, done) => done(pagePermissionAllowed(permission, w.getURL(), ORIGIN)));
+  wc.session.setPermissionCheckHandler((_w, permission, origin) => pagePermissionAllowed(permission, origin, ORIGIN));
   // Closing the window only hides it and the sessions keep running, so the page's unload warning is
   // not shown.
   wc.on("will-prevent-unload", (e) => e.preventDefault());

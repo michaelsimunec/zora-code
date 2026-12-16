@@ -33,4 +33,13 @@ describe("the slash palette", () => {
     expect(by["/compact"]).toMatchObject({ source: "Claude Code", kind: "command" });
     expect(items.findIndex((i) => i.source === "Claude Code")).toBeGreaterThan(items.findIndex((i) => i.name === "/shared"));
   });
+
+  it("does not take a folder beside home, whose name starts the same, for one inside it", () => {
+    const root = mkdtempSync(join(tmpdir(), "zc-pal-"));
+    const home = join(root, "x");
+    const beside = join(root, "x2");
+    mkdirSync(join(beside, ".claude", "skills", "stray"), { recursive: true });
+    writeFileSync(join(beside, ".claude", "skills", "stray", "SKILL.md"), "---\ndescription: Not under home.\n---\n");
+    expect(paletteFor(beside, home).some((i) => i.name === "/stray")).toBe(false);
+  });
 });

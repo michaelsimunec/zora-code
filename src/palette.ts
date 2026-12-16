@@ -105,7 +105,7 @@ function commandsIn(dir: string, source: string): PaletteItem[] {
 export function paletteFor(directory: string, home: string): PaletteItem[] {
   const found: PaletteItem[] = [];
   // The folder and every folder above it, up to (not including) the home folder.
-  for (let d = directory; d.startsWith(home) && d !== home; d = dirname(d)) {
+  for (let d = directory; d.startsWith(home + sep) && d !== home; d = dirname(d)) {
     const label = d === directory ? "this folder" : relative(home, d) || "~";
     found.push(...skillsIn(join(d, ".claude", "skills"), `skill in ${label}`), ...commandsIn(join(d, ".claude", "commands"), `command in ${label}`));
     if (dirname(d) === d) break;
