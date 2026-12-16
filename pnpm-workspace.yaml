@@ -1,0 +1,8 @@
+# pnpm 11 blocks dependency build scripts unless allowed.
+allowBuilds:
+  # esbuild's install script only checks the binary, which comes from @esbuild/<platform> either way.
+  esbuild: false
+  # The terminal's PTY: prebuilt binaries first, node-gyp otherwise.
+  node-pty: true
+minimumReleaseAgeExclude:
+  - "@types/node@22.20.2"
