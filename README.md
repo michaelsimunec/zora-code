@@ -22,7 +22,7 @@ This is the public version of the app I use every day with my own private assist
 
 Claude Code runs in a terminal, and a terminal knows nothing about the rest of my day or about the other projects I have going. This app was built to put all of it in one window: real Claude Code sessions in tabs, grouped by the project folder they run in, next to the tasks, decisions and questions my assistant is holding for me.
 
-The sidebar lists the assistant's projects and the folders you have added, each with its colour (from its domain: work, personal projects, learning or admin), and under each one the sessions running in it. A project also shows its status and open tasks, and a git folder its branch. A session can only start inside a folder on the list.
+The sidebar lists the assistant's projects and the folders you have added, each with its colour (from its domain: work, personal projects, learning or admin), and under each one the sessions running in it. An assistant project (a folder under `PROJECTS_DIR` named by its slug) also shows its status and open tasks, and a folder that is a git repository shows its branch. A session can only start inside a folder on the list.
 
 From there, the home screen suggests which sessions are worth starting now, each with the folder it runs in and a prompt to start it with. When a session ends, a short handoff note is written to the folder's `HANDOFF.md` and sent to the assistant, so the next session (or the next day) picks up where this one stopped.
 
@@ -93,13 +93,13 @@ The page never talks to the assistant directly. The local service does, through 
 
 ## How a project folder is laid out
 
-A project is a folder. The app reads a few plain files from it, and none of them is required:
+There are two kinds of folder. Any folder you add to the list gets the same things; an assistant project's folder adds three files the sidebar reads.
+
+Any listed folder:
 
 ```
-recipe-box/
-  README.md          the first "# " heading is the project's name in the sidebar
-  tasks.md           "- [ ] ..." lines under "## Open" are its open tasks
-  plan.md            numbered lines under "## Milestones" are its milestones
+my-folder/
+  .git/              if it is a git repository, its branch shows in the sidebar
   HANDOFF.md         handoff notes are added under "## Session log"
   docs/              shown on the Docs page, subfolders nested
     overview.md
@@ -108,6 +108,19 @@ recipe-box/
     commands/        custom slash commands (one .md file each)
   .zora-code.json    optional: Ship's checks and deploy step
 ```
+
+Its label, domain, and the Docs page's pins and links come from its entry in `folders.json` (below), not from files in the folder.
+
+An assistant project also lives at `PROJECTS_DIR/<slug>`, and the sidebar reads three more files from it:
+
+```
+PROJECTS_DIR/recipe-box/
+  README.md          the first "# " heading is the project's name, if the assistant gives none
+  tasks.md           "- [ ] ..." lines under "## Open" are its open tasks
+  plan.md            numbered lines under "## Milestones" are its milestones
+```
+
+With the mock backend, `PROJECTS_DIR` is the demo workspace, and each demo project is also in `folders.json`, so it gets both lists.
 
 The slash palette looks for skills and commands in the folder's own `.claude/`, then in the `.claude/` of every folder above it up to your home folder, then in `~/.claude`. Each one shows where it came from and the description from its front matter.
 
