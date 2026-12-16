@@ -1684,6 +1684,12 @@ button.gh:hover {
 }
 
 /* The closed-tab setting and the outbox */
+/* A setting whose label sits above its control, so neither gets squeezed in the narrow card. */
+.sb-card .line.stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
 .sb-card .line .wrap-label {
   min-width: 0;
   white-space: normal;

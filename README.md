@@ -1,4 +1,4 @@
-# zora-code
+# Zora Code
 
 [![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -10,7 +10,7 @@ Claude Code sessions in a browser tab on your own machine, with a home screen, a
 
 This is the public version of the terminal app I use every day with my own private assistant, Zora. The assistant itself is not in this repo. What is here is the app, the interface it talks through, and a mock backend that shows how the two fit together.
 
-![Home](docs/images/home.png)
+![Home](docs/images/home.jpg)
 
 **[What it does](#what-it-does)** · **[How it fits together](#how-it-fits-together)** · **[Quick start](#quick-start)** · **[Configuration](#configuration)** · **[Your own backend](#plugging-in-your-own-backend)** · **[Tests](#tests)**
 
@@ -20,17 +20,15 @@ Claude Code runs in a terminal, and a terminal knows nothing about the rest of m
 
 From there, the home screen suggests which sessions are worth starting now, each with the folder it runs in and a prompt to start it with. When a session ends, a short handoff note goes back to the assistant, so the next session (or the next day) picks up where this one stopped.
 
-![Questions](docs/images/questions.png)
+![Questions](docs/images/questions.jpg)
 
 The Questions page gathers everything that waits on an answer: decisions a project is stuck on, tasks the assistant proposes, facts it wants confirmed. Each one can be answered in place.
 
-![A Claude Code session](docs/images/session.png)
+![A Claude Code session](docs/images/session.jpg)
 
 Each tab is a real Claude Code process on your machine, run through a pseudo terminal, so everything Claude Code does in a normal terminal works the same here. Closing a tab does not end the session right away. It keeps running for a while (30 minutes by default) and can be picked up again from the sidebar.
 
-![The tasks panel](docs/images/tasks.png)
-
-The side panel shows this week's tasks (or a project's own tasks when you are in its folder), today's goals and calendar, and how the current session is going.
+The side panel shows this week's tasks (or a project's own tasks when you are in its folder, as above), today's goals and calendar, and how the current session is going.
 
 ## How it fits together
 
@@ -134,7 +132,7 @@ src/              the local service
   ship.ts           checks, commit, push, deploy
 ui/               the browser app (Preact, xterm.js)
 scripts/          the UI build (esbuild) and the Claude Code theme generator
-docs/             backend-api.md
+docs/             backend-api.md and the screenshots
 ```
 
 ## Tests

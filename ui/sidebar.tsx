@@ -625,10 +625,10 @@ export function Sidebar(p: SidebarProps) {
         )}
         {cardOpen && p.state && (
           <div
-            class="line"
+            class="line stack"
             title="How long a closed tab's session keeps running. Ended sessions are saved and can be reopened either way."
           >
-            <span class="grow wrap-label">Keep closed tabs running for</span>
+            <span class="wrap-label">Keep closed tabs running for</span>
             <select
               class="select sm"
               aria-label="Keep closed tabs running for"
