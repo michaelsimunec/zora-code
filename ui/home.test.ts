@@ -61,8 +61,8 @@ describe("placeOf", () => {
   });
   it("colours a card in a listed folder by the domain set for that folder", () => {
     const r = rec({ directory: "/home/u/code/site/src", folder_id: "folder:1", folder_label: "site" });
-    const folders = [{ path: "/home/u/code/site", label: "site", domain: "health" as const }];
-    expect(placeOf(r, projects, folders).domain).toEqual(DOMAIN_HUE.health);
+    const folders = [{ path: "/home/u/code/site", label: "site", domain: "learning" as const }];
+    expect(placeOf(r, projects, folders).domain).toEqual(DOMAIN_HUE.learning);
     expect(placeOf(r, projects).domain).toBeNull();
   });
 });

@@ -3,7 +3,7 @@ import { asDomain, projectDomain } from "./domain.js";
 
 describe("projectDomain", () => {
   it("takes the most common domain on the project's open tasks", () => {
-    expect(projectDomain([["outreach", "work"], ["health"], ["health"]])).toBe("health");
+    expect(projectDomain([["outreach", "work"], ["learning"], ["learning"]])).toBe("learning");
     expect(projectDomain([["Work"]])).toBe("work");
   });
   it("is a personal project when no task carries a domain", () => {

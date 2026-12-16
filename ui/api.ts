@@ -41,7 +41,7 @@ export interface Project {
   suggestions: number | null;
   research_files: number | null;
   last_activity_at: string | null;
-  /** Its life domain (src/domain.ts); null until the backend has answered once. */
+  /** Its domain (src/domain.ts); null until the backend has answered once. */
   domain?: Domain | null;
   /** Archived in the backend: folded under Archived in the sidebar. */
   archived?: boolean;
@@ -142,7 +142,7 @@ export interface Recommendation {
   effort: "quick" | "focused" | "deep";
 }
 
-export type Domain = "family" | "friends" | "work" | "personal-projects" | "health" | "admin";
+export type Domain = "work" | "personal-projects" | "learning" | "admin";
 
 export interface HomeRecs {
   at: string | null;

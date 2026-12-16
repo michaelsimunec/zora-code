@@ -8,7 +8,7 @@ import { asDomain, type Domain } from "./domain.js";
 export interface Folder {
   path: string;
   label: string;
-  /** The life domain it wears in the sidebar and on Home, set by hand in folders.json; none draws grey. */
+  /** The domain it wears in the sidebar and on Home, set by hand in folders.json; none draws grey. */
   domain?: Domain;
   /** Files pinned at the top of its Docs page and links shown beside them, set by hand in folders.json. */
   docs?: DocsConfig;

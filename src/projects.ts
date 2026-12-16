@@ -25,7 +25,7 @@ export interface Project {
   suggestions: number | null;
   research_files: number | null;
   last_activity_at: string | null;
-  /** Its life domain, the colour it wears on Home and in the sidebar; null until it is known. */
+  /** Its domain, the colour it wears on Home and in the sidebar; null until it is known. */
   domain: Domain | null;
   /** Archived in the backend: folded under Archived in the sidebar and left out of Home. */
   archived: boolean;

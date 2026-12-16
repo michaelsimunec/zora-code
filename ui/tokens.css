@@ -38,15 +38,13 @@
   --down-soft: #fbe8e5;
   --warn: #99630f;
   --warn-soft: #fbf1db;
-  /* Domain colour: one hue per life domain, six in all, inside the eight a reader can still tell
+  /* Domain colour: one hue per domain, four in all, inside the eight a reader can still tell
      apart. Every ink is 4.96:1 or better on its own ground, well past the 3:1 WCAG 1.4.11 asks of
      a mark carrying meaning without text. A domain hue never appears without its name beside it,
      so the colour is never the only signal, and no domain borrows the accent. */
-  --domain-family: #b0355f;
-  --domain-friends: #8d5e0a;
   --domain-work: #3f46bd;
   --domain-personal-projects: #0d6b7a;
-  --domain-health: #2a7040;
+  --domain-learning: #2a7040;
   --domain-admin: #57617a;
 
   /* Type: Inter is bundled with the page (scripts/build-ui.mjs). */
@@ -125,11 +123,9 @@
 
     /* Domain colour lightened and desaturated for a dark ground. Each ink is 7.48:1 or better on
        the dark surface. */
-    --domain-family: #f2a0b8;
-    --domain-friends: #e3ab55;
     --domain-work: #9ba3f3;
     --domain-personal-projects: #5fc0d0;
-    --domain-health: #77c48f;
+    --domain-learning: #77c48f;
     --domain-admin: #a6b0c4;
 
     /* A floating surface gets a hairline ring as well as a shadow, because the shadow alone
@@ -164,11 +160,9 @@
 
   /* Domain colour lightened and desaturated for a dark ground. Each ink is 7.48:1 or better on
      the dark surface. */
-  --domain-family: #f2a0b8;
-  --domain-friends: #e3ab55;
   --domain-work: #9ba3f3;
   --domain-personal-projects: #5fc0d0;
-  --domain-health: #77c48f;
+  --domain-learning: #77c48f;
   --domain-admin: #a6b0c4;
 
   --shadow-float:

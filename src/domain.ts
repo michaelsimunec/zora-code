@@ -1,9 +1,9 @@
-// Which area of life a project belongs to, so it wears the same colour on Home and in the sidebar.
+// Which area of work a project belongs to, so it wears the same colour on Home and in the sidebar.
 // Worked out from the backend's own data (the tags on its open tasks), never by a model or a hash
 // of the name.
 
 /** The domains, in the order the page lists them. */
-export const DOMAINS = ["family", "friends", "work", "personal-projects", "health", "admin"] as const;
+export const DOMAINS = ["work", "personal-projects", "learning", "admin"] as const;
 export type Domain = (typeof DOMAINS)[number];
 
 /** A tag, or a calendar's name ("Personal projects"), as a domain, or null. */

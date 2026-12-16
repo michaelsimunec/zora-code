@@ -15,7 +15,7 @@ export interface Group {
   sub: string | null;
   dir: string;
   letter: string;
-  /** Its life domain's name and hue, the same as on Home; null draws a grey tile. */
+  /** Its domain's name and hue, the same as on Home; null draws a grey tile. */
   hue: Hue | null;
   branch: string | null;
   items: GroupItem[];
